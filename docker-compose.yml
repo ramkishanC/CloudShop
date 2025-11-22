@@ -1,0 +1,36 @@
+version: '3.4'
+
+services:
+
+  # 1. SQL SERVER (For Catalog & Ordering)
+  sqldata:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: cloudshop.sql
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=Passworsd1234
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlvolume:/var/opt/mssql
+
+  # 2. REDIS (For Basket)
+  basketdata:
+    image: redis:alpine
+    container_name: cloudshop.redis
+    ports:
+      - "6379:6379"
+
+  # 3. RABBITMQ (For Messaging)
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: cloudshop.rabbitmq
+    environment:
+      - RABBITMQ_DEFAULT_USER=guest
+      - RABBITMQ_DEFAULT_PASS=guest
+    ports:
+      - "5672:5672"   # Protocol Port (For C# code)
+      - "15672:15672" # UI Port (For your browser)
+
+volumes:
+  sqlvolume:
