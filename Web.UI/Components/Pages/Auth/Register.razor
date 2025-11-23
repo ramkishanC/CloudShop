@@ -1,0 +1,58 @@
+﻿@page "/register"
+@layout Web.UI.Components.Layout.AuthLayout
+@using Web.UI.Components.Common
+@using Web.UI.DTOs
+@using Web.UI.Routes
+
+<RadzenCard Style="width: 100%; max-width: 500px; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+
+    <div class="text-center mb-4">
+        <RadzenText TextStyle="TextStyle.H4" TagName="TagName.H2" Class="mb-1">Create Account</RadzenText>
+        <RadzenText TextStyle="TextStyle.Body2" Class="text-muted">Join CloudShop today</RadzenText>
+    </div>
+
+    <Loader IsLoading="_isLoading" Fullscreen="true" Text="Creating Account..." />
+    <AlertError @ref="_alertError" />
+    <AlertSuccess @ref="_alertSuccess" Title="Success!" />
+
+    <RadzenTemplateForm TItem="RegisterRequestDto" Data="@_model" Submit="@(async (RegisterRequestDto args) => await OnRegister(args))">
+        <RadzenStack Gap="1rem">
+
+            <RadzenRow>
+                <RadzenColumn Size="6">
+                    <RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.Span" Class="mb-1">First Name</RadzenText>
+                    <RadzenTextBox @bind-Value="_model.FirstName" Name="FirstName" Style="width: 100%;" />
+                    <RadzenRequiredValidator Component="FirstName" Text="Required" />
+                </RadzenColumn>
+                <RadzenColumn Size="6">
+                    <RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.Span" Class="mb-1">Last Name</RadzenText>
+                    <RadzenTextBox @bind-Value="_model.LastName" Name="LastName" Style="width: 100%;" />
+                    <RadzenRequiredValidator Component="LastName" Text="Required" />
+                </RadzenColumn>
+            </RadzenRow>
+
+            <div>
+                <RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.Span" Class="mb-1">Email</RadzenText>
+                <RadzenTextBox @bind-Value="_model.Email" Name="Email" Style="width: 100%;" />
+                <RadzenRequiredValidator Component="Email" Text="Email is required" />
+                <RadzenEmailValidator Component="Email" Text="Invalid email" />
+            </div>
+
+            <div>
+                <RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.Span" Class="mb-1">Password</RadzenText>
+                <RadzenPassword @bind-Value="_model.Password" Name="Password" Style="width: 100%;" />
+                <RadzenRequiredValidator Component="Password" Text="Password is required" />
+            </div>
+
+            <RadzenButton ButtonType="ButtonType.Submit" Text="Register" ButtonStyle="ButtonStyle.Success" Size="ButtonSize.Large" Class="w-100 mt-3" Disabled="@_isLoading" />
+
+            <div class="text-center mt-2">
+                <RadzenText TextStyle="TextStyle.Body2">
+                    Already have an account?
+                    <RadzenLink Path="@PageRoutes.Login" Text="Sign In" Style="font-weight: 500;" />
+                </RadzenText>
+            </div>
+
+        </RadzenStack>
+    </RadzenTemplateForm>
+</RadzenCard>

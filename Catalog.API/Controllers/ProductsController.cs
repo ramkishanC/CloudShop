@@ -1,5 +1,6 @@
 ﻿using Catalog.API.Data;
 using Catalog.API.Entities;
+using Catalog.API.Services;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -10,27 +11,32 @@ namespace Catalog.API.Controllers
     [ApiController]
     public class ProductsController : ControllerBase
     {
-        private readonly CatalogDbContext _context;
+        private readonly IProductService _service;
 
-        public ProductsController(CatalogDbContext context)
+        public ProductsController(IProductService service)
         {
-            _context = context;
+            _service = service;
         }
 
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Product>>> GetProducts()
         {
-            return await _context.Products.ToListAsync();
+            var products = await _service.GetAllProductsAsync();
+            return Ok(products);
         }
 
         [HttpPost]
         public async Task<ActionResult<Product>> CreateProduct(Product product)
         {
-            product.Id = Guid.NewGuid();
-            _context.Products.Add(product);
-            await _context.SaveChangesAsync();
-
-            return CreatedAtAction(nameof(GetProducts), new { id = product.Id }, product);
+            try
+            {
+                var createdProduct = await _service.CreateProductAsync(product);
+                return CreatedAtAction(nameof(GetProducts), new { id = createdProduct.Id }, createdProduct);
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(ex.Message);
+            }
         }
     }
 }

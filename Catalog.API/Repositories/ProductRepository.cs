@@ -1,0 +1,36 @@
+﻿using Catalog.API.Data;
+using Catalog.API.Entities;
+using Microsoft.EntityFrameworkCore;
+
+namespace Catalog.API.Repositories
+{
+    public class ProductRepository : IProductRepository
+    {
+        private readonly CatalogDbContext _context;
+
+        public ProductRepository(CatalogDbContext context)
+        {
+            _context = context;
+        }
+
+        public async Task<IEnumerable<Product>> GetProductsAsync()
+        {
+            return await _context.Products.ToListAsync();
+        }
+
+        public async Task<Product?> GetProductByIdAsync(Guid id)
+        {
+            return await _context.Products.FirstOrDefaultAsync(p => p.Id == id);
+        }
+
+        public async Task CreateProductAsync(Product product)
+        {
+            await _context.Products.AddAsync(product);
+        }
+
+        public async Task<bool> SaveChangesAsync()
+        {
+            return (await _context.SaveChangesAsync() >= 0);
+        }
+    }
+}

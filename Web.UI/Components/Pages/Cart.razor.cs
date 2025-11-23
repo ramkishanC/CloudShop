@@ -1,68 +1,86 @@
 ﻿using Microsoft.AspNetCore.Components;
 using Radzen;
-using Web.UI.Models; // Ensure this matches your namespace
+using Web.UI.Models;
+using Web.UI.Routes;
+using Web.UI.Services;
 
 namespace Web.UI.Components.Pages
 {
     public partial class Cart
     {
-        // 1. Dependency Injection
-        [Inject]
-        protected HttpClient Http { get; set; } = default!;
+        [Inject] protected HttpClient Http { get; set; } = default!;
+        [Inject] protected NavigationManager Nav { get; set; } = default!;
+        [Inject] protected NotificationService NotificationService { get; set; } = default!;
 
-        [Inject]
-        protected NavigationManager Nav { get; set; } = default!;
-
-        [Inject]
-        protected NotificationService NotificationService { get; set; } = default!;
-
-        // 2. State
         private ShoppingCart? basket;
-        private string userName = "ramki";
+        private BasketCheckoutDto checkoutDto = new();
+        private bool isCheckingOut = false;
 
-        // 3. Lifecycle
         protected override async Task OnInitializedAsync()
         {
+            if (!UserState.IsLoggedIn)
+            {
+                Nav.NavigateTo(PageRoutes.Login);
+                return;
+            }
+
+            checkoutDto.UserName = UserState.CurrentUser;
+            checkoutDto.EmailAddress = UserState.CurrentUser;
+
             try
             {
-                basket = await Http.GetFromJsonAsync<ShoppingCart>($"/api/basket/{userName}");
+                var url = ApiRoutes.Basket.GetByUserName(UserState.CurrentUser);
+                basket = await Http.GetFromJsonAsync<ShoppingCart>(url);
             }
             catch
             {
-                basket = new ShoppingCart { UserName = userName };
+                basket = new ShoppingCart { UserName = UserState.CurrentUser };
             }
         }
 
-        // 4. Methods
         private async Task Checkout()
         {
-            // Create the checkout request DTO
-            var checkoutDto = new BasketCheckoutDto
+            if (string.IsNullOrWhiteSpace(checkoutDto.FirstName) || string.IsNullOrWhiteSpace(checkoutDto.LastName))
             {
-                UserName = userName,
-                FirstName = "Ram",
-                LastName = "Ki",
-                EmailAddress = "ram@demo.com"
-            };
+                NotificationService.Notify(NotificationSeverity.Warning, "Missing Info", "Please enter First and Last Name.");
+                return;
+            }
 
-            // Call the API (Triggers RabbitMQ)
-            var response = await Http.PostAsJsonAsync("/api/basket/checkout", checkoutDto);
+            isCheckingOut = true;
 
-            if (response.IsSuccessStatusCode)
+            try
             {
-                NotificationService.Notify(new NotificationMessage
+                checkoutDto.UserName = UserState.CurrentUser;
+                checkoutDto.EmailAddress = UserState.CurrentUser;
+
+                var response = await Http.PostAsJsonAsync(ApiRoutes.Basket.Checkout, checkoutDto);
+
+                if (response.IsSuccessStatusCode)
                 {
-                    Severity = NotificationSeverity.Success,
-                    Summary = "Order Placed!",
-                    Detail = "Check your email."
-                });
+                    NotificationService.Notify(new NotificationMessage
+                    {
+                        Severity = NotificationSeverity.Success,
+                        Summary = "Order Placed!",
+                        Detail = "Your order has been sent for processing."
+                    });
 
-                // Clear local UI state
-                basket = new ShoppingCart { UserName = userName };
+                    basket = new ShoppingCart { UserName = UserState.CurrentUser };
 
-                // Redirect home after delay
-                await Task.Delay(2000);
-                Nav.NavigateTo("/");
+                    await Task.Delay(2000);
+                    Nav.NavigateTo(PageRoutes.Home);
+                }
+                else
+                {
+                    NotificationService.Notify(NotificationSeverity.Error, "Error", "Failed to place order. Please try again.");
+                }
+            }
+            catch (Exception ex)
+            {
+                NotificationService.Notify(NotificationSeverity.Error, "Error", "An unexpected error occurred.");
+            }
+            finally
+            {
+                isCheckingOut = false;
             }
         }
     }

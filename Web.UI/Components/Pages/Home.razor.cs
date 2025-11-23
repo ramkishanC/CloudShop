@@ -1,12 +1,13 @@
 ﻿using Microsoft.AspNetCore.Components;
 using Radzen;
-using Web.UI.Models; // Ensure this matches your namespace
+using Web.UI.Models;
+using Web.UI.Routes;   // For ApiRoutes & PageRoutes
+using Web.UI.Services; // For UserState
 
 namespace Web.UI.Components.Pages
 {
     public partial class Home
     {
-        // 1. Dependency Injection (Converted from @inject)
         [Inject]
         protected HttpClient Http { get; set; } = default!;
 
@@ -16,33 +17,35 @@ namespace Web.UI.Components.Pages
         [Inject]
         protected NotificationService NotificationService { get; set; } = default!;
 
-        // 2. State
         private List<Product>? products;
 
-        // 3. Lifecycle
         protected override async Task OnInitializedAsync()
         {
+            if (!UserState.IsLoggedIn)
+            {
+                Nav.NavigateTo(PageRoutes.Login);
+                return;
+            }
+
             try
             {
-                products = await Http.GetFromJsonAsync<List<Product>>("/api/products");
+                products = await Http.GetFromJsonAsync<List<Product>>(ApiRoutes.Products.GetAll);
             }
             catch (Exception ex)
             {
-                // Handle error (optional logging)
                 Console.WriteLine($"Error loading products: {ex.Message}");
             }
         }
 
-        // 4. Methods
         private async Task AddToCart(Product product)
         {
-            var userName = "ramki";
+            var userName = UserState.CurrentUser;
             ShoppingCart basket;
 
-            // Fetch existing basket or create new
             try
             {
-                basket = await Http.GetFromJsonAsync<ShoppingCart>($"/api/basket/{userName}")
+                var url = ApiRoutes.Basket.GetByUserName(userName);
+                basket = await Http.GetFromJsonAsync<ShoppingCart>(url)
                          ?? new ShoppingCart { UserName = userName };
             }
             catch
@@ -50,7 +53,6 @@ namespace Web.UI.Components.Pages
                 basket = new ShoppingCart { UserName = userName };
             }
 
-            // Add logic
             var existing = basket.Items.FirstOrDefault(x => x.ProductId == product.Id.ToString());
             if (existing != null)
             {
@@ -67,10 +69,8 @@ namespace Web.UI.Components.Pages
                 });
             }
 
-            // Save back to Redis
-            await Http.PostAsJsonAsync("/api/basket", basket);
+            await Http.PostAsJsonAsync(ApiRoutes.Basket.BaseRoute, basket);
 
-            // Notify User
             NotificationService.Notify(new NotificationMessage
             {
                 Severity = NotificationSeverity.Success,

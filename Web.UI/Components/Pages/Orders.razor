@@ -1,0 +1,31 @@
+﻿@page "/orders"
+@using Web.UI.Models
+@rendermode InteractiveServer
+
+<RadzenText TextStyle="TextStyle.H3" Class="mb-4">My Order History</RadzenText>
+
+@if (orders == null)
+{
+    <RadzenProgressBar Value="100" Mode="ProgressBarMode.Indeterminate" />
+}
+else if (!orders.Any())
+{
+    <RadzenAlert Severity="AlertSeverity.Info" Variant="Variant.Flat">You haven't placed any orders yet.</RadzenAlert>
+    <RadzenButton Text="Start Shopping" Click="@(() => Nav.NavigateTo("/"))" ButtonStyle="ButtonStyle.Secondary" Class="mt-3" />
+}
+else
+{
+    <RadzenDataGrid Data="@orders" TItem="OrderDto" AllowSorting="true" AllowPaging="true" PageSize="5">
+        <Columns>
+            <RadzenDataGridColumn TItem="OrderDto" Property="OrderDate" Title="Date" FormatString="{0:d}" />
+            <RadzenDataGridColumn TItem="OrderDto" Property="Id" Title="Order ID" Width="300px" />
+            <RadzenDataGridColumn TItem="OrderDto" Property="TotalPrice" Title="Total" FormatString="{0:C}" />
+            <RadzenDataGridColumn TItem="OrderDto" Property="EmailAddress" Title="Email Sent To" />
+            <RadzenDataGridColumn TItem="OrderDto" Title="Status">
+                <Template>
+                    <RadzenBadge BadgeStyle="BadgeStyle.Success" Text="Completed" />
+                </Template>
+            </RadzenDataGridColumn>
+        </Columns>
+    </RadzenDataGrid>
+}

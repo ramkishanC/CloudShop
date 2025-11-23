@@ -1,0 +1,87 @@
+﻿using AutoMapper;
+using Identity.API.ApiWrapper;
+using Identity.API.DTOs;
+using Identity.API.Entities;
+using Identity.API.Repositories;
+using Microsoft.IdentityModel.Tokens;
+using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
+using System.Text;
+
+namespace Identity.API.Services
+{
+    public class AuthService : IAuthService
+    {
+        private readonly IUserRepository _repo;
+        private readonly IMapper _mapper;
+        private readonly IConfiguration _config; // <--- Inject Configuration
+
+        public AuthService(IUserRepository repo, IMapper mapper, IConfiguration config)
+        {
+            _repo = repo;
+            _mapper = mapper;
+            _config = config;
+        }
+
+        public async Task<ApiResponse<UserResponseDto>> LoginAsync(LoginRequestDto request)
+        {
+            // 1. Check Database
+            var user = await _repo.GetByEmailAsync(request.Email);
+
+            // 2. Validate Password 
+            if (user == null || user.PasswordHash != request.Password)
+                return new ApiResponse<UserResponseDto>(false, null, "Invalid Credentials");
+
+            // 3. Map to DTO
+            var dto = _mapper.Map<UserResponseDto>(user);
+
+            // 4. GENERATE JWT TOKEN
+            dto.Token = GenerateToken(user);
+
+            return new ApiResponse<UserResponseDto>(true, dto);
+        }
+
+        public async Task<ApiResponse<UserResponseDto>> RegisterAsync(RegisterRequestDto request)
+        {
+            if (await _repo.ExistsAsync(request.Email))
+                return new ApiResponse<UserResponseDto>(false, null, "Email already exists");
+
+            var user = _mapper.Map<User>(request);
+            user.Id = Guid.NewGuid();
+            user.PasswordHash = request.Password;
+
+            await _repo.AddAsync(user);
+
+            var dto = _mapper.Map<UserResponseDto>(user);
+
+            // Generate token immediately 
+            dto.Token = GenerateToken(user);
+
+            return new ApiResponse<UserResponseDto>(true, dto);
+        }
+
+        // Helper Method to generate Token
+        private string GenerateToken(User user)
+        {
+            var claims = new[]
+            {
+                new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
+                new Claim(ClaimTypes.Name, user.Email),
+                new Claim(ClaimTypes.Role, "Admin") // make this dynamic later
+            };
+
+            var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_config["Jwt:Key"]!));
+            var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
+
+            var token = new JwtSecurityToken(
+                issuer: "CloudShop",
+                audience: "CloudShop",
+                claims: claims,
+                expires: DateTime.Now.AddHours(1),
+                signingCredentials: creds
+            );
+
+            return new JwtSecurityTokenHandler().WriteToken(token);
+        }
+    }
+}

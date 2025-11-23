@@ -1,0 +1,12 @@
+﻿@namespace Web.UI.Components.Common
+
+@if (IsLoading)
+{
+    <div class="pm-loader @(Fullscreen ? "pm-loader-fullscreen" : "pm-loader-inline")" role="status" aria-live="polite" aria-busy="true">
+        <div class="pm-spinner" style="width:@SizePx; height:@SizePx; border-width:@BorderWidthPx;"></div>
+        @if (!string.IsNullOrEmpty(Text))
+        {
+            <div class="pm-loader-text">@Text</div>
+        }
+    </div>
+}

@@ -1,0 +1,11 @@
+﻿using Identity.API.ApiWrapper;
+using Identity.API.DTOs;
+
+namespace Identity.API.Services
+{
+    public interface IAuthService
+    {
+        Task<ApiResponse<UserResponseDto>> LoginAsync(LoginRequestDto request);
+        Task<ApiResponse<UserResponseDto>> RegisterAsync(RegisterRequestDto request);
+    }
+}

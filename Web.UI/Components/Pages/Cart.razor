@@ -8,9 +8,10 @@
 {
     <RadzenProgressBar Value="100" Mode="ProgressBarMode.Indeterminate" />
 }
-else if (!basket.Items.Any())
+else if (basket.Items == null || !basket.Items.Any())
 {
     <RadzenAlert Severity="AlertSeverity.Info" Variant="Variant.Flat">Your cart is empty.</RadzenAlert>
+    <RadzenButton Text="Browse Products" Click="@(() => Nav.NavigateTo("/"))" ButtonStyle="ButtonStyle.Secondary" Class="mt-3" />
 }
 else
 {
@@ -27,8 +28,32 @@ else
         </Columns>
     </RadzenDataGrid>
 
-    <div class="mt-4 d-flex align-items-center justify-content-between">
+    <div class="mt-4 text-end">
         <RadzenText TextStyle="TextStyle.H5">Total: @basket.TotalPrice.ToString("C")</RadzenText>
-        <RadzenButton Text="Checkout Now" Icon="check_circle" ButtonStyle="ButtonStyle.Success" Click="@Checkout" />
     </div>
+
+    <RadzenCard Class="mt-5" Style="max-width: 600px;">
+        <RadzenText TextStyle="TextStyle.H5" Class="mb-3">Checkout Details</RadzenText>
+
+        <RadzenStack Gap="1rem">
+            <RadzenRow>
+                <RadzenColumn Size="6">
+                    <RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.Span">First Name</RadzenText>
+                    <RadzenTextBox @bind-Value="checkoutDto.FirstName" Style="width: 100%" />
+                </RadzenColumn>
+                <RadzenColumn Size="6">
+                    <RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.Span">Last Name</RadzenText>
+                    <RadzenTextBox @bind-Value="checkoutDto.LastName" Style="width: 100%" />
+                </RadzenColumn>
+            </RadzenRow>
+
+            <div>
+                <RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.Span">Email (Username)</RadzenText>
+                <RadzenTextBox @bind-Value="checkoutDto.UserName" Disabled="true" Style="width: 100%" />
+            </div>
+
+            <RadzenButton Text="Checkout Now" Icon="check_circle" ButtonStyle="ButtonStyle.Success"
+                          Click="@Checkout" Disabled="@isCheckingOut" />
+        </RadzenStack>
+    </RadzenCard>
 }
