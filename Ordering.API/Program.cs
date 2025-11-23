@@ -1,10 +1,16 @@
+using BuildingBlocks.Messaging;
 using Microsoft.EntityFrameworkCore;
 using Ordering.API.Data;
-using BuildingBlocks.Messaging;
+using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
+
+builder.Host.UseSerilog((context, config) =>
+{
+    config.ReadFrom.Configuration(context.Configuration);
+});
 
 builder.Services.AddControllers();
 
@@ -17,6 +23,8 @@ builder.Services.AddDbContext<OrderDbContext>(options =>
 builder.Services.AddMessageBus(builder.Configuration, typeof(Program).Assembly);
 
 var app = builder.Build();
+
+app.UseSerilogRequestLogging();
 
 if (app.Environment.IsDevelopment())
 {

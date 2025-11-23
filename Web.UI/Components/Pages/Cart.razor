@@ -1,0 +1,34 @@
+﻿@page "/cart"
+@using Web.UI.Models
+@rendermode InteractiveServer
+
+<RadzenText TextStyle="TextStyle.H3" Class="mb-4">Shopping Cart</RadzenText>
+
+@if (basket == null)
+{
+    <RadzenProgressBar Value="100" Mode="ProgressBarMode.Indeterminate" />
+}
+else if (!basket.Items.Any())
+{
+    <RadzenAlert Severity="AlertSeverity.Info" Variant="Variant.Flat">Your cart is empty.</RadzenAlert>
+}
+else
+{
+    <RadzenDataGrid Data="@basket.Items" TItem="ShoppingCartItem">
+        <Columns>
+            <RadzenDataGridColumn TItem="ShoppingCartItem" Property="ProductName" Title="Product" />
+            <RadzenDataGridColumn TItem="ShoppingCartItem" Property="Price" Title="Price" FormatString="{0:C}" />
+            <RadzenDataGridColumn TItem="ShoppingCartItem" Property="Quantity" Title="Qty" />
+            <RadzenDataGridColumn TItem="ShoppingCartItem" Title="Total">
+                <Template Context="item">
+                    @((item.Price * item.Quantity).ToString("C"))
+                </Template>
+            </RadzenDataGridColumn>
+        </Columns>
+    </RadzenDataGrid>
+
+    <div class="mt-4 d-flex align-items-center justify-content-between">
+        <RadzenText TextStyle="TextStyle.H5">Total: @basket.TotalPrice.ToString("C")</RadzenText>
+        <RadzenButton Text="Checkout Now" Icon="check_circle" ButtonStyle="ButtonStyle.Success" Click="@Checkout" />
+    </div>
+}
