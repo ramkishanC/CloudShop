@@ -17,8 +17,11 @@ builder.Services.AddScoped(sp => new HttpClient
 builder.Services.AddScoped<ApiClient>();
 builder.Services.AddScoped<IAuthUiService, AuthUiService>();
 
+//builder.Services.AddRazorComponents()
+//    .AddInteractiveServerComponents();
+// Find this section:
 builder.Services.AddRazorComponents()
-    .AddInteractiveServerComponents();
+    .AddInteractiveServerComponents(options => options.DetailedErrors = true); // <--- ADD THIS
 
 var app = builder.Build();
 

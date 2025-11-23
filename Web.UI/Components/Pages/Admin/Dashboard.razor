@@ -1,0 +1,52 @@
+﻿@page "/admin/dashboard"
+@using Web.UI.Components.Common
+@using Web.UI.DTOs
+@using Web.UI.Models
+@using Web.UI.Routes
+@rendermode InteractiveServer
+
+<RadzenText TextStyle="TextStyle.H3">Admin Dashboard</RadzenText>
+
+@if (stats == null) { <Loader IsLoading="true" /> }
+else
+{
+    <RadzenRow Class="mb-4">
+        <RadzenColumn Size="6">
+            <RadzenCard>
+                <RadzenText TextStyle="TextStyle.H6">Total Revenue</RadzenText>
+                <RadzenText TextStyle="TextStyle.H3" Style="color: green">@stats.TotalRevenue.ToString("C")</RadzenText>
+            </RadzenCard>
+        </RadzenColumn>
+        <RadzenColumn Size="6">
+            <RadzenCard>
+                <RadzenText TextStyle="TextStyle.H6">Total Orders</RadzenText>
+                <RadzenText TextStyle="TextStyle.H3">@stats.TotalOrders</RadzenText>
+            </RadzenCard>
+        </RadzenColumn>
+    </RadzenRow>
+
+    <RadzenCard>
+        <RadzenText TextStyle="TextStyle.H5">Sales Last 7 Days</RadzenText>
+        <RadzenChart>
+            <RadzenColumnSeries Data="@stats.SalesData" CategoryProperty="Date" ValueProperty="Revenue" Title="Revenue" />
+            <RadzenValueAxis>
+                <RadzenGridLines Visible="true" />
+            </RadzenValueAxis>
+        </RadzenChart>
+    </RadzenCard>
+}
+
+@code {
+    [Inject] HttpClient Http { get; set; } = default!;
+    private AdminStatsDto? stats;
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Ensure user is admin (Simple check)
+        // if (UserState.CurrentUser != "admin") Nav.NavigateTo("/");
+
+        try {
+            stats = await Http.GetFromJsonAsync<AdminStatsDto>(ApiRoutes.Admin.Stats);
+        } catch { stats = new AdminStatsDto(); }
+    }
+}

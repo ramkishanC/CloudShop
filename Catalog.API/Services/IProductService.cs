@@ -1,4 +1,5 @@
-﻿using Catalog.API.Entities;
+﻿using Catalog.API.DTOs;
+using Catalog.API.Entities;
 
 namespace Catalog.API.Services
 {
@@ -6,5 +7,8 @@ namespace Catalog.API.Services
     {
         Task<IEnumerable<Product>> GetAllProductsAsync();
         Task<Product> CreateProductAsync(Product product);
+        Task UpdateProductAsync(Product product); 
+        Task DeleteProductAsync(Guid id);
+        Task BulkUpdateAsync(BulkUpdateDto dto);
     }
 }

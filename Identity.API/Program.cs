@@ -29,6 +29,8 @@ builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
+await DbSeeder.SeedAsync(app);
+
 app.UseSerilogRequestLogging();
 
 if (app.Environment.IsDevelopment())
