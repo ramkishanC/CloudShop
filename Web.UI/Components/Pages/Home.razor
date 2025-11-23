@@ -1,5 +1,4 @@
 ﻿@page "/"
-@inject HttpClient Http
 @using Web.UI.Models
 @rendermode InteractiveServer
 
@@ -26,25 +25,10 @@ else
                         $@product.Price
                     </RadzenText>
 
-                    <RadzenButton Text="Add to Cart" Icon="shopping_cart" ButtonStyle="ButtonStyle.Primary" />
+                    <RadzenButton Text="Add to Cart" Icon="shopping_cart" ButtonStyle="ButtonStyle.Primary"
+                                  Click="@(args => AddToCart(product))" />
                 </RadzenStack>
             </RadzenCard>
         </Template>
     </RadzenDataList>
-}
-
-@code {
-    private List<Product>? products;
-
-    protected override async Task OnInitializedAsync()
-    {
-        try
-        {
-            products = await Http.GetFromJsonAsync<List<Product>>("/api/products");
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine($"Error: {ex.Message}");
-        }
-    }
 }

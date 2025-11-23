@@ -1,8 +1,14 @@
 using BuildingBlocks.Messaging;
+using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
+
+builder.Host.UseSerilog((context, config) =>
+{
+    config.ReadFrom.Configuration(context.Configuration);
+});
 
 builder.Services.AddControllers();
 
@@ -17,6 +23,8 @@ builder.Services.AddStackExchangeRedisCache(options =>
 builder.Services.AddMessageBus(builder.Configuration);
 
 var app = builder.Build();
+
+app.UseSerilogRequestLogging();
 
 if (app.Environment.IsDevelopment())
 {
