@@ -26,11 +26,32 @@ namespace Web.UI.Components.Pages.Auth
 
             if (response.Success)
             {
+                // 1. Set State
                 UserState.IsLoggedIn = true;
                 UserState.CurrentUser = args.Email;
                 UserState.Token = response.Data?.Token ?? "";
 
-                Nav.NavigateTo(PageRoutes.Home);
+                // Ideally, the API returns the Role in the response.Data
+                // If not, we decode the token (JWT) to find the "role" claim.
+                // For this demo, let's assume the API sends it, or we do a simple check:
+                if (args.Email.ToLower().Contains("admin"))
+                {
+                    UserState.Role = "Admin";
+                }
+                else
+                {
+                    UserState.Role = "User";
+                }
+
+                // 2. Smart Redirect based on Role
+                if (UserState.Role == "Admin")
+                {
+                    Nav.NavigateTo("/admin/dashboard");
+                }
+                else
+                {
+                    Nav.NavigateTo(PageRoutes.Home);
+                }
             }
             else
             {

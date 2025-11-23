@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Components;
 using Web.UI.Models;
-using Web.UI.Routes;   // For ApiRoutes & PageRoutes
-using Web.UI.Services; // For UserState
+using Web.UI.Routes;
+using Web.UI.Services;
 
 namespace Web.UI.Components.Pages
 {

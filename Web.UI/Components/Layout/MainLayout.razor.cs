@@ -15,6 +15,7 @@ namespace Web.UI.Components.Layout
             UserState.IsLoggedIn = false;
             UserState.CurrentUser = string.Empty;
             UserState.Token = string.Empty;
+            UserState.Role = "User";
 
             // 2. Redirect back to login page
             Nav.NavigateTo("/login");

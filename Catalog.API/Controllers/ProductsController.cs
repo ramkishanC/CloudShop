@@ -1,4 +1,5 @@
 ﻿using Catalog.API.Data;
+using Catalog.API.DTOs;
 using Catalog.API.Entities;
 using Catalog.API.Services;
 using Microsoft.AspNetCore.Http;
@@ -37,6 +38,43 @@ namespace Catalog.API.Controllers
             {
                 return BadRequest(ex.Message);
             }
+        }
+
+        [HttpPut("{id}")]
+        public async Task<IActionResult> UpdateProduct(Guid id, [FromBody] Product product)
+        {
+            if (id != product.Id) return BadRequest("ID mismatch");
+
+            try
+            {
+                await _service.UpdateProductAsync(product);
+                return NoContent();
+            }
+            catch (KeyNotFoundException)
+            {
+                return NotFound();
+            }
+        }
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteProduct(Guid id)
+        {
+            try
+            {
+                await _service.DeleteProductAsync(id);
+                return NoContent();
+            }
+            catch (KeyNotFoundException)
+            {
+                return NotFound();
+            }
+        }
+
+        [HttpPost("bulk")]
+        public async Task<IActionResult> BulkUpdate([FromBody] BulkUpdateDto dto)
+        {
+            await _service.BulkUpdateAsync(dto);
+            return NoContent();
         }
     }
 }

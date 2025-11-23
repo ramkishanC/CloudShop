@@ -1,4 +1,5 @@
 ﻿@inherits LayoutComponentBase
+@using Web.UI.Services
 
 <RadzenComponents />
 
@@ -10,8 +11,17 @@
                 <RadzenText TextStyle="TextStyle.H5" class="m-0" Style="color: white;">CloudShop</RadzenText>
 
                 <RadzenLink Path="/" Text="Home" Style="color: white; margin-left: 20px;" />
-                <RadzenLink Path="/cart" Text="Cart" Style="color: white; margin-left: 20px;" />
-                <RadzenLink Path="/orders" Text="My Orders" Style="color: white; margin-left: 20px;" />
+
+                @if (UserState.Role == "Admin")
+                {
+                    <RadzenLink Path="/admin/dashboard" Text="Dashboard" Style="color: #ffcc00; margin-left: 20px; font-weight:bold;" />
+                    <RadzenLink Path="/admin/products" Text="Manage Products" Style="color: #ffcc00; margin-left: 20px; font-weight:bold;" />
+                }
+                else
+                {
+                    <RadzenLink Path="/cart" Text="Cart" Style="color: white; margin-left: 20px;" />
+                    <RadzenLink Path="/orders" Text="My Orders" Style="color: white; margin-left: 20px;" />
+                }
 
                 <RadzenButton Text="Logout"
                               ButtonStyle="ButtonStyle.Danger"

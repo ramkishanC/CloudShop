@@ -23,9 +23,26 @@ namespace Catalog.API.Repositories
             return await _context.Products.FirstOrDefaultAsync(p => p.Id == id);
         }
 
+        public async Task<IEnumerable<Product>> GetProductsByIdsAsync(List<Guid> ids)
+        {
+            return await _context.Products
+                .Where(p => ids.Contains(p.Id))
+                .ToListAsync();
+        }
+
         public async Task CreateProductAsync(Product product)
         {
             await _context.Products.AddAsync(product);
+        }
+
+        public void UpdateProduct(Product product)
+        {
+            _context.Products.Update(product);
+        }
+
+        public void DeleteProduct(Product product)
+        {
+            _context.Products.Remove(product);
         }
 
         public async Task<bool> SaveChangesAsync()

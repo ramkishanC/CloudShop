@@ -25,5 +25,11 @@
             public const string BaseRoute = Base + "/order";
             public static string GetByUserName(string userName) => $"{BaseRoute}/{userName}";
         }
+        public static class Admin
+        {
+            public const string Stats =  Base + "/admin/stats";
+            public const string BulkUpdate = Base + "/products/bulk";
+            public const string UpdateProduct = Base + "/products";
+        }
     }
 }
