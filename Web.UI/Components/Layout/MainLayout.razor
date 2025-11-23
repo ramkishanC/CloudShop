@@ -5,11 +5,19 @@
 <div class="rz-layout">
     <RadzenHeader>
         <ChildContent>
-            <div class="d-flex align-items-center gap-3 px-3">
+            <div class="d-flex align-items-center gap-3 px-3 w-100">
+
                 <RadzenText TextStyle="TextStyle.H5" class="m-0" Style="color: white;">CloudShop</RadzenText>
 
                 <RadzenLink Path="/" Text="Home" Style="color: white; margin-left: 20px;" />
                 <RadzenLink Path="/cart" Text="Cart" Style="color: white; margin-left: 20px;" />
+                <RadzenLink Path="/orders" Text="My Orders" Style="color: white; margin-left: 20px;" />
+
+                <RadzenButton Text="Logout"
+                              ButtonStyle="ButtonStyle.Danger"
+                              Variant="Variant.Text"
+                              Click="@Logout"
+                              Style="margin-left: auto;" />
             </div>
         </ChildContent>
     </RadzenHeader>

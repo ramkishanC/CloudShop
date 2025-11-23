@@ -1,0 +1,44 @@
+﻿@page "/login"
+@layout Web.UI.Components.Layout.AuthLayout
+@using Web.UI.Components.Common
+@using Web.UI.DTOs
+@using Web.UI.Routes
+
+<RadzenCard Style="width: 100%; max-width: 400px; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+
+    <div class="text-center mb-4">
+        <RadzenText TextStyle="TextStyle.H4" TagName="TagName.H2" Class="mb-1">Welcome Back</RadzenText>
+        <RadzenText TextStyle="TextStyle.Body2" Class="text-muted">Sign in to continue to CloudShop</RadzenText>
+    </div>
+
+    <Loader IsLoading="_isLoading" Fullscreen="true" Text="Signing In..." />
+    <AlertError @ref="_alertError" />
+
+    <RadzenTemplateForm TItem="LoginRequestDto" Data="@_model" Submit="@(async (LoginRequestDto args) => await OnLogin(args))">
+        <RadzenStack Gap="1.5rem">
+
+            <div>
+                <RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.Span" Class="mb-1">Email Address</RadzenText>
+                <RadzenTextBox @bind-Value="_model.Email" Name="Email" Style="width: 100%;" Placeholder="name@example.com" />
+                <RadzenRequiredValidator Component="Email" Text="Email is required" Style="position: absolute" />
+                <RadzenEmailValidator Component="Email" Text="Invalid email format" Style="position: absolute" />
+            </div>
+
+            <div>
+                <RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.Span" Class="mb-1">Password</RadzenText>
+                <RadzenPassword @bind-Value="_model.Password" Name="Password" Style="width: 100%;" />
+                <RadzenRequiredValidator Component="Password" Text="Password is required" Style="position: absolute" />
+            </div>
+
+            <RadzenButton ButtonType="ButtonType.Submit" Text="Sign In" ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Large" Class="w-100 mt-2" Disabled="@_isLoading" />
+
+            <div class="text-center mt-2">
+                <RadzenText TextStyle="TextStyle.Body2">
+                    Don't have an account?
+                    <RadzenLink Path="@PageRoutes.Register" Text="Create account" Style="font-weight: 500;" />
+                </RadzenText>
+            </div>
+
+        </RadzenStack>
+    </RadzenTemplateForm>
+</RadzenCard>

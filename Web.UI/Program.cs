@@ -1,5 +1,7 @@
 using Radzen;
+using Web.UI.Client;
 using Web.UI.Components;
+using Web.UI.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -11,6 +13,10 @@ builder.Services.AddScoped(sp => new HttpClient
 });
 
 // Add services to the container.
+
+builder.Services.AddScoped<ApiClient>();
+builder.Services.AddScoped<IAuthUiService, AuthUiService>();
+
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
