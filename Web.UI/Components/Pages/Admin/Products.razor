@@ -1,20 +1,28 @@
 ﻿@page "/admin/products"
+@layout Web.UI.Components.Layout.MainLayout
 @using Web.UI.DTOs
 @using Web.UI.Models
 @using Web.UI.Routes
 @rendermode InteractiveServer
 
-<RadzenText TextStyle="TextStyle.H3">Product Management</RadzenText>
+<RadzenText TextStyle="TextStyle.H3" Class="mb-4">Product Management</RadzenText>
 
-<RadzenCard Class="mb-3 d-flex align-items-center gap-3">
-    <RadzenText>Bulk Actions:</RadzenText>
-    <RadzenNumeric @bind-Value="bulkDiscount" Placeholder="Set Discount %" />
-    <RadzenButton Text="Apply Discount"
-                  Click="@ApplyBulkDiscount"
+<!-- Bulk Action Toolbar -->
+<RadzenCard Class="mb-3 d-flex align-items-center gap-3 flex-wrap">
+    <RadzenText TextStyle="TextStyle.Subtitle1" Class="m-0"><b>Bulk Actions:</b></RadzenText>
+
+    <RadzenNumeric @bind-Value="bulkDiscount" Placeholder="Set Discount %" Style="width: 150px;" />
+    <RadzenNumeric @bind-Value="bulkPrice" Placeholder="Set Price $" Style="width: 150px;" />
+
+    <RadzenButton Text="Apply Bulk Update" Icon="save"
+                  Click="@ApplyBulkUpdate"
                   ButtonStyle="ButtonStyle.Secondary"
                   Disabled="@(selectedProducts == null || !selectedProducts.Any())" />
+
+    <RadzenLabel Text="@($"{selectedProducts?.Count ?? 0} selected")" Style="color: #888;" />
 </RadzenCard>
 
+<!-- Data Grid -->
 <RadzenDataGrid @ref="grid" Data="@products" TItem="Product"
                 AllowFiltering="true" AllowSorting="true" AllowPaging="true" PageSize="10"
                 SelectionMode="DataGridSelectionMode.Multiple" @bind-Value="selectedProducts"
@@ -48,81 +56,21 @@
             </EditTemplate>
         </RadzenDataGridColumn>
 
-        <RadzenDataGridColumn TItem="Product" Property="Discount" Title="Discount">
+        <RadzenDataGridColumn TItem="Product" Property="Discount" Title="Discount %">
             <EditTemplate Context="product">
                 <RadzenNumeric @bind-Value="product.Discount" Style="width:100%" />
             </EditTemplate>
         </RadzenDataGridColumn>
 
-        <RadzenDataGridColumn TItem="Product" Context="product" Filterable="false" Sortable="false" TextAlign="TextAlign.Right" Width="156px">
+        <RadzenDataGridColumn TItem="Product" Context="product" Filterable="false" Sortable="false" TextAlign="TextAlign.Right" Width="150px">
             <Template Context="product">
                 <RadzenButton Icon="edit" ButtonStyle="ButtonStyle.Light" Variant="Variant.Flat" Size="ButtonSize.Medium" Click="@(args => EditRow(product))" @onclick:stopPropagation="true" />
-                <RadzenButton Icon="delete" ButtonStyle="ButtonStyle.Danger" Variant="Variant.Flat" Size="ButtonSize.Medium" Class="my-1 ms-1" Click="@(args => DeleteRow(product))" @onclick:stopPropagation="true" />
+                <RadzenButton Icon="delete" ButtonStyle="ButtonStyle.Danger" Variant="Variant.Flat" Size="ButtonSize.Medium" Class="ms-1" Click="@(args => DeleteRow(product))" @onclick:stopPropagation="true" />
             </Template>
             <EditTemplate Context="product">
                 <RadzenButton Icon="check" ButtonStyle="ButtonStyle.Success" Variant="Variant.Flat" Size="ButtonSize.Medium" Click="@((args) => SaveRow(product))" />
-                <RadzenButton Icon="close" ButtonStyle="ButtonStyle.Light" Variant="Variant.Flat" Size="ButtonSize.Medium" Class="my-1 ms-1" Click="@((args) => CancelEdit(product))" />
+                <RadzenButton Icon="close" ButtonStyle="ButtonStyle.Light" Variant="Variant.Flat" Size="ButtonSize.Medium" Class="ms-1" Click="@((args) => CancelEdit(product))" />
             </EditTemplate>
         </RadzenDataGridColumn>
     </Columns>
 </RadzenDataGrid>
-
-@code {
-    [Inject] HttpClient Http { get; set; } = default!;
-    [Inject] NotificationService Notify { get; set; } = default!;
-
-    RadzenDataGrid<Product> grid;
-    IList<Product> products;
-    IList<Product> selectedProducts;
-    decimal? bulkDiscount;
-
-    protected override async Task OnInitializedAsync()
-    {
-        products = await Http.GetFromJsonAsync<List<Product>>(ApiRoutes.Products.GetAll);
-    }
-
-    // CRUD Operations
-    async Task EditRow(Product product) => await grid.EditRow(product);
-
-    async Task SaveRow(Product product) => await grid.UpdateRow(product);
-
-    void CancelEdit(Product product) => grid.CancelEditRow(product);
-
-    async Task OnUpdateRow(Product product)
-    {
-        // Call API to update single product
-        await Http.PutAsJsonAsync($"{ApiRoutes.Admin.UpdateProduct}/{product.Id}", product);
-        Notify.Notify(NotificationSeverity.Success, "Updated", "Product saved!");
-    }
-
-    async Task DeleteRow(Product product)
-    {
-        if (selectedProducts != null && selectedProducts.Contains(product)) selectedProducts.Remove(product);
-        products.Remove(product);
-        await grid.Reload();
-        // Call API Delete
-        await Http.DeleteAsync($"{ApiRoutes.Admin.UpdateProduct}/{product.Id}");
-    }
-
-    // BULK OPERATION
-    async Task ApplyBulkDiscount()
-    {
-        if (selectedProducts == null || !selectedProducts.Any()) return;
-
-        var dto = new BulkUpdateDto
-        {
-            ProductIds = selectedProducts.Select(p => p.Id).ToList(),
-            NewDiscount = bulkDiscount
-        };
-
-        var response = await Http.PostAsJsonAsync(ApiRoutes.Admin.BulkUpdate, dto);
-
-        if (response.IsSuccessStatusCode)
-        {
-            Notify.Notify(NotificationSeverity.Success, "Bulk Update", $"{selectedProducts.Count} products updated!");
-            // Refresh grid data
-            products = await Http.GetFromJsonAsync<List<Product>>(ApiRoutes.Products.GetAll);
-            selectedProducts = null; // Clear selection
-        }
-    }
-}

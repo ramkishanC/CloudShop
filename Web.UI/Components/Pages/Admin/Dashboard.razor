@@ -1,15 +1,19 @@
 ﻿@page "/admin/dashboard"
-@using Web.UI.Components.Common
+@layout Web.UI.Components.Layout.MainLayout
 @using Web.UI.DTOs
-@using Web.UI.Models
 @using Web.UI.Routes
+@using Web.UI.Components.Common
 @rendermode InteractiveServer
 
-<RadzenText TextStyle="TextStyle.H3">Admin Dashboard</RadzenText>
+<RadzenText TextStyle="TextStyle.H3" Class="mb-4">Admin Dashboard</RadzenText>
 
-@if (stats == null) { <Loader IsLoading="true" /> }
+@if (stats == null)
+{
+    <Loader IsLoading="true" />
+}
 else
 {
+    <!-- KPI Cards -->
     <RadzenRow Class="mb-4">
         <RadzenColumn Size="6">
             <RadzenCard>
@@ -25,28 +29,16 @@ else
         </RadzenColumn>
     </RadzenRow>
 
+    <!-- Sales Chart -->
     <RadzenCard>
-        <RadzenText TextStyle="TextStyle.H5">Sales Last 7 Days</RadzenText>
+        <RadzenText TextStyle="TextStyle.H5" Class="mb-3">Sales Last 7 Days</RadzenText>
         <RadzenChart>
-            <RadzenColumnSeries Data="@stats.SalesData" CategoryProperty="Date" ValueProperty="Revenue" Title="Revenue" />
+            <RadzenColumnSeries Data="@stats.SalesData" CategoryProperty="Date" ValueProperty="Revenue" Title="Revenue" Fill="#4a90e2" />
             <RadzenValueAxis>
                 <RadzenGridLines Visible="true" />
+                <RadzenAxisTitle Text="Revenue ($)" />
             </RadzenValueAxis>
+            <RadzenCategoryAxis Padding="20" />
         </RadzenChart>
     </RadzenCard>
-}
-
-@code {
-    [Inject] HttpClient Http { get; set; } = default!;
-    private AdminStatsDto? stats;
-
-    protected override async Task OnInitializedAsync()
-    {
-        // Ensure user is admin (Simple check)
-        // if (UserState.CurrentUser != "admin") Nav.NavigateTo("/");
-
-        try {
-            stats = await Http.GetFromJsonAsync<AdminStatsDto>(ApiRoutes.Admin.Stats);
-        } catch { stats = new AdminStatsDto(); }
-    }
 }
