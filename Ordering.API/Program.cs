@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Ordering.API.Data;
+using BuildingBlocks.Messaging;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -12,6 +13,8 @@ builder.Services.AddSwaggerGen();
 
 builder.Services.AddDbContext<OrderDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("Database")));
+
+builder.Services.AddMessageBus(builder.Configuration, typeof(Program).Assembly);
 
 var app = builder.Build();
 
