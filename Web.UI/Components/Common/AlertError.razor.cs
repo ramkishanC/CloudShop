@@ -12,7 +12,6 @@ namespace Web.UI.Components.Common
         public string Message => _message;
         public string DisplayStyle => _visible ? "display:block" : "display:none";
 
-        // Show the alert with message
         public void Show(string message)
         {
             _message = message ?? string.Empty;
@@ -20,7 +19,6 @@ namespace Web.UI.Components.Common
             _ = InvokeAsync(StateHasChanged);
         }
 
-        // Dismiss the alert
         public void DismissAlert()
         {
             _visible = false;

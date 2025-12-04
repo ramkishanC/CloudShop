@@ -1,5 +1,5 @@
 ﻿@using Web.UI.Routes
-@inject HttpClient Http
+@namespace Web.UI.Components.Layout
 
 <RadzenPanelMenu style="height: 100%">
     <RadzenPanelMenuItem Text="All Products" Path="/" Icon="inventory_2" />
@@ -13,25 +13,8 @@
         {
             @foreach (var cat in categories)
             {
-                <!-- Filter link -->
                 <RadzenPanelMenuItem Text="@cat" Path="@($"/?category={cat}")" Icon="label" />
             }
         }
     </RadzenPanelMenuItem>
 </RadzenPanelMenu>
-
-@code {
-    private List<string>? categories;
-
-    protected override async Task OnInitializedAsync()
-    {
-        try
-        {
-            categories = await Http.GetFromJsonAsync<List<string>>(ApiRoutes.Products.GetCategories);
-        }
-        catch
-        {
-            categories = new List<string>();
-        }
-    }
-}
