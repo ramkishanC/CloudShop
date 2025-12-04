@@ -9,5 +9,6 @@
         public string ImageUrl { get; set; } = "";
         public int StockQuantity { get; set; }
         public decimal Discount { get; set; }
+        public string Category { get; set; }
     }
 }

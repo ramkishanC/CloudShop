@@ -9,5 +9,7 @@
         public string ImageUrl { get; set; } = string.Empty;
         public int StockQuantity { get; set; }
         public decimal Discount { get; set; }
+        public string Category { get; set; } = "General";
+
     }
 }

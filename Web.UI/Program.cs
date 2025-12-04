@@ -9,7 +9,7 @@ builder.Services.AddRadzenComponents();
 
 builder.Services.AddScoped(sp => new HttpClient
 {
-    BaseAddress = new Uri("http://localhost:5000") // The Gateway URL
+    BaseAddress = new Uri("http://localhost:5000")
 });
 
 // Add services to the container.
@@ -17,11 +17,10 @@ builder.Services.AddScoped(sp => new HttpClient
 builder.Services.AddScoped<ApiClient>();
 builder.Services.AddScoped<IAuthUiService, AuthUiService>();
 
-//builder.Services.AddRazorComponents()
-//    .AddInteractiveServerComponents();
-// Find this section:
 builder.Services.AddRazorComponents()
-    .AddInteractiveServerComponents(options => options.DetailedErrors = true); // <--- ADD THIS
+    .AddInteractiveServerComponents();
+//builder.Services.AddRazorComponents()
+//    .AddInteractiveServerComponents(options => options.DetailedErrors = true);
 
 var app = builder.Build();
 

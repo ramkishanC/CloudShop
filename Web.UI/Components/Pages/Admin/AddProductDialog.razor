@@ -1,0 +1,57 @@
+﻿@using Web.UI.Models
+@using Web.UI.Components.Common
+
+<!-- FIXED: Passing 'args' to OnSubmit -->
+<RadzenTemplateForm TItem="Product" Data="@newProduct" Submit="@(async (Product args) => await OnSubmit(args))">
+    <RadzenStack Gap="1rem">
+
+        <RadzenRow>
+            <RadzenColumn Size="6">
+                <!-- FIXED: TagName.Label -> TagName.Span -->
+                <RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.Span">Product Name</RadzenText>
+                <RadzenTextBox @bind-Value="newProduct.Name" Style="width: 100%" Name="Name" />
+                <RadzenRequiredValidator Component="Name" Text="Name is required" />
+            </RadzenColumn>
+            <RadzenColumn Size="6">
+                <RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.Span">Category</RadzenText>
+                <RadzenTextBox @bind-Value="newProduct.Category" Style="width: 100%" Name="Category" />
+                <RadzenRequiredValidator Component="Category" Text="Category is required" />
+            </RadzenColumn>
+        </RadzenRow>
+
+        <RadzenRow>
+            <RadzenColumn Size="4">
+                <RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.Span">Price ($)</RadzenText>
+                <!-- FIXED: Min="0.01m" (added 'm' for decimal literal) -->
+                <RadzenNumeric @bind-Value="newProduct.Price" Style="width: 100%" Name="Price" Min="0.01m" />
+                <RadzenRequiredValidator Component="Price" Text="Price required" />
+            </RadzenColumn>
+            <RadzenColumn Size="4">
+                <RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.Span">Stock Qty</RadzenText>
+                <RadzenNumeric @bind-Value="newProduct.StockQuantity" Style="width: 100%" Name="Stock" Min="0" />
+            </RadzenColumn>
+            <RadzenColumn Size="4">
+                <RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.Span">Discount %</RadzenText>
+                <!-- FIXED: Min="0m" Max="100m" (added 'm' for decimal literals) -->
+                <RadzenNumeric @bind-Value="newProduct.Discount" Style="width: 100%" Name="Discount" Min="0m" Max="100m" />
+            </RadzenColumn>
+        </RadzenRow>
+
+        <div>
+            <RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.Span">Description</RadzenText>
+            <RadzenTextArea @bind-Value="newProduct.Description" Style="width: 100%" Rows="3" Name="Desc" />
+            <RadzenRequiredValidator Component="Desc" Text="Description required" />
+        </div>
+
+        <div>
+            <RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.Span">Image URL</RadzenText>
+            <RadzenTextBox @bind-Value="newProduct.ImageUrl" Style="width: 100%" Placeholder="http://..." />
+        </div>
+
+        <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.End" Gap="0.5rem" Class="mt-4">
+            <RadzenButton ButtonType="ButtonType.Submit" Text="Create Product" Icon="save" ButtonStyle="ButtonStyle.Success" Disabled="@isLoading" />
+            <RadzenButton Text="Cancel" ButtonStyle="ButtonStyle.Light" Click="@Cancel" />
+        </RadzenStack>
+
+    </RadzenStack>
+</RadzenTemplateForm>

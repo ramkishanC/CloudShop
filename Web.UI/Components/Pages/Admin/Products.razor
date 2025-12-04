@@ -11,6 +11,12 @@
 <RadzenCard Class="mb-3 d-flex align-items-center gap-3 flex-wrap">
     <RadzenText TextStyle="TextStyle.Subtitle1" Class="m-0"><b>Bulk Actions:</b></RadzenText>
 
+    <RadzenButton Text="New Product" Icon="add_circle" ButtonStyle="ButtonStyle.Success" Click="@OpenAddProductDialog" />
+
+    <div class="vr mx-2"></div> <!-- Vertical Separator -->
+
+    <RadzenText TextStyle="TextStyle.Subtitle1" Class="m-0"><b>Bulk Actions:</b></RadzenText>
+
     <RadzenNumeric @bind-Value="bulkDiscount" Placeholder="Set Discount %" Style="width: 150px;" />
     <RadzenNumeric @bind-Value="bulkPrice" Placeholder="Set Price $" Style="width: 150px;" />
 

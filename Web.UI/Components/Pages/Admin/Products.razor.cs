@@ -11,6 +11,7 @@ namespace Web.UI.Components.Pages.Admin
     {
         [Inject] HttpClient Http { get; set; } = default!;
         [Inject] NotificationService Notify { get; set; } = default!;
+        [Inject] protected DialogService DialogService { get; set; } = default!;
 
         RadzenDataGrid<Product> grid = default!;
         IList<Product>? products;
@@ -83,6 +84,19 @@ namespace Web.UI.Components.Pages.Admin
                 selectedProducts.Clear(); // Clear selection
                 bulkDiscount = null;
                 bulkPrice = null;
+            }
+        }
+
+        async Task OpenAddProductDialog()
+        {
+            var result = await DialogService.OpenAsync<AddProductDialog>("Add New Product",
+               new Dictionary<string, object>(),
+               new DialogOptions() { Width = "700px", Height = "auto", Resizable = true, Draggable = true });
+
+            if (result == true)
+            {
+                await LoadProducts();
+                Notify.Notify(NotificationSeverity.Success, "Success", "New product added to catalog!");
             }
         }
     }

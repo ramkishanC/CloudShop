@@ -8,6 +8,7 @@ namespace Web.UI.Components.Layout
     {
         [Inject]
         protected NavigationManager Nav { get; set; } = default!;
+        private bool sidebarExpanded = true;
 
         private void Logout()
         {

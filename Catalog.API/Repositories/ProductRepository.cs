@@ -49,5 +49,11 @@ namespace Catalog.API.Repositories
         {
             return (await _context.SaveChangesAsync() >= 0);
         }
+
+        public async Task<IEnumerable<string>> GetAllCategoriesAsync() =>
+            await _context.Products.Select(p => p.Category).Distinct().ToListAsync();
+
+        public async Task<IEnumerable<Product>> GetProductsByCategoryAsync(string category) =>
+            await _context.Products.Where(p => p.Category == category).ToListAsync();
     }
 }

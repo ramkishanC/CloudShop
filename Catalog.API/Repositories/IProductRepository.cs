@@ -11,5 +11,8 @@ namespace Catalog.API.Repositories
         void UpdateProduct(Product product); // EF Core Update is synchronous
         void DeleteProduct(Product product); // EF Core Remove is synchronous
         Task<bool> SaveChangesAsync();
+        Task<IEnumerable<Product>> GetProductsByCategoryAsync(string category);
+        Task<IEnumerable<string>> GetAllCategoriesAsync();
+
     }
 }
