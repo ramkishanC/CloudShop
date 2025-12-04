@@ -19,6 +19,9 @@
         public static class Products
         {
             public const string GetAll = Base + "/products";
+            public const string GetCategories = Base + "/products/categories";
+            public static string GetByCategory(string category) => $"{Base}/products?category={category}";
+            public static string GetById(Guid id) => $"{Base}/products/{id}";
         }
         public static class Orders
         {
@@ -30,6 +33,7 @@
             public const string Stats =  Base + "/admin/stats";
             public const string BulkUpdate = Base + "/products/bulk";
             public const string UpdateProduct = Base + "/products";
+            public const string CreateProduct = Base + "/products";
         }
     }
 }

@@ -73,5 +73,16 @@ namespace Catalog.API.Services
 
             await _repository.SaveChangesAsync();
         }
+
+
+        public async Task<IEnumerable<string>> GetCategoriesAsync()
+        {
+            return await _repository.GetAllCategoriesAsync();
+        }
+
+        public async Task<IEnumerable<Product>> GetProductsByCategoryAsync(string category)
+        {
+            return await _repository.GetProductsByCategoryAsync(category);
+        }
     }
 }

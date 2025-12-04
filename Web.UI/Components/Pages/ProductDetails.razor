@@ -1,0 +1,65 @@
+﻿@page "/product/{Id:guid}"
+@using Web.UI.Components.Common
+@using Web.UI.Models
+@using Web.UI.Routes
+@rendermode InteractiveServer
+
+@if (product == null)
+{
+    @if (notFound)
+    {
+        <RadzenAlert Severity="AlertSeverity.Warning" Variant="Variant.Flat" Text="Product not found." />
+        <RadzenButton Text="Back to Home" Click="@(() => Nav.NavigateTo("/"))" ButtonStyle="ButtonStyle.Light" Class="mt-2" />
+    }
+    else
+    {
+        <Loader IsLoading="true" Fullscreen="true" />
+    }
+}
+else
+{
+    <RadzenButton Icon="arrow_back" Text="Back to Products" Click="@(() => Nav.NavigateTo("/"))" ButtonStyle="ButtonStyle.Light" Class="mb-4" />
+
+    <RadzenCard>
+        <RadzenRow>
+            <!-- Left Column: Image -->
+            <RadzenColumn Size="12" SizeMD="6">
+                <RadzenImage Path="@product.ImageUrl" Style="width: 100%; max-height: 500px; object-fit: contain; border-radius: 8px; border: 1px solid #eee;" />
+            </RadzenColumn>
+
+            <!-- Right Column: Details -->
+            <RadzenColumn Size="12" SizeMD="6">
+                <RadzenStack Gap="1rem">
+                    <RadzenText TextStyle="TextStyle.Overline" Class="rz-color-primary-light">@product.Category</RadzenText>
+                    <RadzenText TextStyle="TextStyle.H3">@product.Name</RadzenText>
+
+                    <div class="d-flex align-items-center gap-2">
+                        <RadzenText TextStyle="TextStyle.H4" Class="rz-color-primary m-0">@product.Price.ToString("C")</RadzenText>
+                        @if (product.Discount > 0)
+                        {
+                            <RadzenBadge BadgeStyle="BadgeStyle.Danger" Text="@($"-{product.Discount}% OFF")" />
+                        }
+                    </div>
+
+                    <RadzenText TextStyle="TextStyle.Body1" Class="mt-2">@product.Description</RadzenText>
+
+                    <RadzenCard Variant="Variant.Flat" Class="mt-4 bg-light">
+                        <RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.Span">Quantity:</RadzenText>
+
+                        <div class="d-flex align-items-center gap-3 mt-2">
+                            <RadzenNumeric @bind-Value="quantity" Min="1" Max="20" Style="width: 100px;" />
+
+                            <RadzenButton Text="Add to Cart" Icon="shopping_cart" ButtonStyle="ButtonStyle.Primary"
+                                          Click="@AddToCart" Size="ButtonSize.Medium" />
+                        </div>
+
+                        @if (product.StockQuantity < 5)
+                        {
+                            <RadzenText TextStyle="TextStyle.Caption" Class="text-danger mt-2">Only @product.StockQuantity left in stock!</RadzenText>
+                        }
+                    </RadzenCard>
+                </RadzenStack>
+            </RadzenColumn>
+        </RadzenRow>
+    </RadzenCard>
+}

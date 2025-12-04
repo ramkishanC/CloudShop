@@ -76,5 +76,19 @@ namespace Catalog.API.Controllers
             await _service.BulkUpdateAsync(dto);
             return NoContent();
         }
+
+        [HttpGet("categories")]
+        public async Task<ActionResult<IEnumerable<string>>> GetCategories()
+        {
+            var categories = await _service.GetCategoriesAsync();
+            return Ok(categories);
+        }
+
+        [HttpGet("category/{category}")]
+        public async Task<ActionResult<IEnumerable<Product>>> GetProductsByCategory(string category)
+        {
+            var products = await _service.GetProductsByCategoryAsync(category);
+            return Ok(products);
+        }
     }
 }
