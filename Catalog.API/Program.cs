@@ -1,7 +1,6 @@
 using Catalog.API.Data;
 using Catalog.API.Repositories;
 using Catalog.API.Services;
-using Microsoft.AspNetCore.Builder;
 using Microsoft.EntityFrameworkCore;
 using Serilog;
 

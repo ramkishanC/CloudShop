@@ -3,7 +3,6 @@ using Identity.API.Data;
 using Identity.API.Repositories;
 using Identity.API.Services;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
 using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);

@@ -30,7 +30,7 @@
         }
         public static class Admin
         {
-            public const string Stats =  Base + "/admin/stats";
+            public const string Stats = Base + "/admin/stats";
             public const string BulkUpdate = Base + "/products/bulk";
             public const string UpdateProduct = Base + "/products";
             public const string CreateProduct = Base + "/products";

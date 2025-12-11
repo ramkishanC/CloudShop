@@ -1,6 +1,5 @@
 ﻿using Identity.API.Entities;
 using Microsoft.EntityFrameworkCore;
-using System.Collections.Generic;
 
 namespace Identity.API.Data
 {

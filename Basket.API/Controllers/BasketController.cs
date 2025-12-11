@@ -2,7 +2,6 @@
 using Basket.API.Entities;
 using BuildingBlocks.Messaging.Events;
 using MassTransit;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Caching.Distributed;
 using System.Text.Json;
@@ -24,10 +23,10 @@ namespace Basket.API.Controllers
         [HttpGet("{username}")]
         public async Task<ActionResult<ShoppingCart>> GetaBasket(string username)
         {
-            var basketString  = await _redisCache.GetStringAsync(username);
+            var basketString = await _redisCache.GetStringAsync(username);
 
             //if basket empty, return a new basket
-            if(string.IsNullOrEmpty(basketString))
+            if (string.IsNullOrEmpty(basketString))
             {
                 return Ok(new ShoppingCart(username));
             }
@@ -37,7 +36,7 @@ namespace Basket.API.Controllers
         }
 
         [HttpPost]
-        public async  Task<ActionResult<ShoppingCart>> UpdateBasket([FromBody] ShoppingCart basket)
+        public async Task<ActionResult<ShoppingCart>> UpdateBasket([FromBody] ShoppingCart basket)
         {
             //Serialize the object to json
             var json = JsonSerializer.Serialize(basket);
@@ -60,7 +59,7 @@ namespace Basket.API.Controllers
         public async Task<IActionResult> Checkout([FromBody] BasketCheckoutDto basketCheckoutDto)
         {
             //1.get existing basket
-            var basketString  = await _redisCache.GetStringAsync(basketCheckoutDto.UserName);
+            var basketString = await _redisCache.GetStringAsync(basketCheckoutDto.UserName);
             if (string.IsNullOrEmpty(basketString))
             {
                 return BadRequest("Basket is empty");

@@ -1,10 +1,7 @@
-﻿using Catalog.API.Data;
-using Catalog.API.DTOs;
+﻿using Catalog.API.DTOs;
 using Catalog.API.Entities;
 using Catalog.API.Services;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 
 namespace Catalog.API.Controllers
 {
