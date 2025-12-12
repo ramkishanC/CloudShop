@@ -12,5 +12,6 @@ namespace Catalog.API.Services
         Task BulkUpdateAsync(BulkUpdateDto dto);
         Task<IEnumerable<string>> GetCategoriesAsync();
         Task<IEnumerable<Product>> GetProductsByCategoryAsync(string category);
+        Task<Product> GetProductByIdAsync(Guid id);
     }
 }
