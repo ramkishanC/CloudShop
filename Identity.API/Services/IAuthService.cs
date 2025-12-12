@@ -7,5 +7,7 @@ namespace Identity.API.Services
     {
         Task<ApiResponse<UserResponseDto>> LoginAsync(LoginRequestDto request);
         Task<ApiResponse<UserResponseDto>> RegisterAsync(RegisterRequestDto request);
+        Task<IEnumerable<UserAdminDto>> GetAllUsersAsync();
+        Task UpdateUserRoleAsync(Guid id, string newRole);
     }
 }

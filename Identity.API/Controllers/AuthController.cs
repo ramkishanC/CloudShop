@@ -24,5 +24,20 @@ namespace Identity.API.Controllers
             var result = await _service.RegisterAsync(dto);
             return result.Success ? Ok(result) : BadRequest(result);
         }
+
+        [HttpGet("users")]
+        public async Task<ActionResult<IEnumerable<UserAdminDto>>> GetAllUsers()
+        {
+            var users = await _service.GetAllUsersAsync();
+            return Ok(users);
+        }
+
+        [HttpPut("users/{id}/role")]
+        public async Task<IActionResult> UpdateRole(Guid id, [FromBody] string newRole)
+        {
+            await _service.UpdateUserRoleAsync(id, newRole);
+            return NoContent();
+        }
     }
+
 }
