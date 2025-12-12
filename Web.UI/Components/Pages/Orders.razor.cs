@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Components;
+using Radzen;
 using Web.UI.Models;
 using Web.UI.Routes;
 using Web.UI.Services;
@@ -33,6 +34,18 @@ namespace Web.UI.Components.Pages
             {
                 orders = new List<OrderDto>();
             }
+        }
+        private BadgeStyle GetStatusColor(string status)
+        {
+            return status switch
+            {
+                "Pending" => BadgeStyle.Warning,
+                "Processing" => BadgeStyle.Info,
+                "Shipped" => BadgeStyle.Primary,
+                "Delivered" => BadgeStyle.Success,
+                "Cancelled" => BadgeStyle.Danger,
+                _ => BadgeStyle.Light
+            };
         }
     }
 }

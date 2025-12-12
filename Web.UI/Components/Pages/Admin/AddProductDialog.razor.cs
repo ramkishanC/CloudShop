@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Forms;
 using Radzen;
 using Web.UI.Models;
 using Web.UI.Routes;
@@ -14,19 +15,23 @@ namespace Web.UI.Components.Pages.Admin
         private Product newProduct = new Product();
         private bool isLoading = false;
 
-        // Ensure this method signature matches the lambda in the razor file
         private async Task OnSubmit(Product product)
         {
+            if (string.IsNullOrEmpty(product.ImageBase64))
+            {
+                Notify.Notify(NotificationSeverity.Warning, "Validation", "Please select a product image.");
+                return;
+            }
+
             isLoading = true;
             try
             {
-                // We send 'newProduct' (or the 'product' arg, they are the same reference)
                 var response = await Http.PostAsJsonAsync(ApiRoutes.Admin.CreateProduct, newProduct);
 
                 if (response.IsSuccessStatusCode)
                 {
-                    // Close dialog and return 'true' to signal success
                     DialogService.Close(true);
+                    Notify.Notify(NotificationSeverity.Success, "Success", "Product Created!");
                 }
                 else
                 {
@@ -46,6 +51,30 @@ namespace Web.UI.Components.Pages.Admin
         private void Cancel()
         {
             DialogService.Close(false);
+        }
+
+        private async Task LoadFiles(InputFileChangeEventArgs e)
+        {
+            try
+            {
+                var file = e.File;
+
+                long maxFileSize = 1024 * 1024 * 5;
+
+                var buffer = new byte[file.Size];
+                await file.OpenReadStream(maxFileSize).ReadAsync(buffer);
+
+                string base64String = Convert.ToBase64String(buffer);
+
+                newProduct.ImageBase64 = $"data:{file.ContentType};base64,{base64String}";
+
+                StateHasChanged();
+            }
+            catch (Exception ex)
+            {
+                Notify.Notify(NotificationSeverity.Error, "Upload Failed", $"File is too large or invalid. (Max 5MB)");
+                Console.WriteLine(ex.Message);
+            }
         }
     }
 }
