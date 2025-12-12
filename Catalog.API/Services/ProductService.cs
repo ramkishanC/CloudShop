@@ -18,6 +18,16 @@ namespace Catalog.API.Services
             return await _repository.GetProductsAsync();
         }
 
+        public async Task<Product> GetProductByIdAsync(Guid id)
+        {
+            var product = await _repository.GetProductByIdAsync(id);
+            if (product == null)
+            {
+                throw new KeyNotFoundException($"Product with ID {id} not found.");
+            }
+            return product;
+        }
+
         public async Task<Product> CreateProductAsync(Product product)
         {
             if (product.Price <= 0)

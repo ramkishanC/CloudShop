@@ -23,6 +23,20 @@ namespace Catalog.API.Controllers
             return Ok(products);
         }
 
+        [HttpGet("{id}")]
+        public async Task<ActionResult<Product>> GetProductById(Guid id)
+        {
+            try
+            {
+                var product = await _service.GetProductByIdAsync(id);
+                return Ok(product);
+            }
+            catch (KeyNotFoundException)
+            {
+                return NotFound();
+            }
+        }
+
         [HttpPost]
         public async Task<ActionResult<Product>> CreateProduct([FromBody] ProductCreateDto productDto)
         {
