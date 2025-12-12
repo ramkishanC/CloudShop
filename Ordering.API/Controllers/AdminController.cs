@@ -2,6 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using Ordering.API.Data;
 using Ordering.API.DTOs;
+using Ordering.API.Entities;
 
 namespace Ordering.API.Controllers
 {
@@ -31,5 +32,23 @@ namespace Ordering.API.Controllers
             };
             return Ok(stats);
         }
+
+        [HttpGet("orders")]
+        public async Task<ActionResult<IEnumerable<Order>>> GetAllOrders()
+        {
+            return await _context.Orders.OrderByDescending(o => o.OrderDate).ToListAsync();
+        }
+
+        [HttpPut("orders/{id}/status")]
+        public async Task<IActionResult> UpdateStatus(Guid id, [FromBody] string status)
+        {
+            var order = await _context.Orders.FindAsync(id);
+            if (order == null) return NotFound();
+
+            order.Status = status;
+            await _context.SaveChangesAsync();
+            return NoContent();
+        }
+
     }
 }

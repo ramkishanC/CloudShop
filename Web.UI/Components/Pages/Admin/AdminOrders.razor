@@ -1,0 +1,34 @@
+﻿@page "/admin/orders"
+@layout Web.UI.Components.Layout.MainLayout
+@using Web.UI.Models
+@using Web.UI.Routes
+@rendermode InteractiveServer
+
+<RadzenText TextStyle="TextStyle.H3" Class="mb-4">Order Processing</RadzenText>
+
+<RadzenDataGrid Data="@orders" TItem="OrderDto" AllowSorting="true" AllowPaging="true" PageSize="10">
+    <Columns>
+        <RadzenDataGridColumn TItem="OrderDto" Property="Id" Title="Order ID" Width="120px" />
+        <RadzenDataGridColumn TItem="OrderDto" Property="UserName" Title="Customer" />
+        <RadzenDataGridColumn TItem="OrderDto" Property="TotalPrice" Title="Total" FormatString="{0:C}" />
+        <RadzenDataGridColumn TItem="OrderDto" Property="OrderDate" Title="Date" FormatString="{0:d}" />
+
+        <RadzenDataGridColumn TItem="OrderDto" Property="Status" Title="Status">
+            <Template Context="order">
+                <RadzenBadge BadgeStyle="@GetStatusColor(order.Status)" Text="@order.Status" />
+            </Template>
+        </RadzenDataGridColumn>
+
+        <RadzenDataGridColumn TItem="OrderDto" Title="Update Status" Width="200px">
+            <Template Context="order">
+                <RadzenSplitButton Text="Action" Click="@(args => ChangeStatus(order, args.Value.ToString()))">
+                    <ChildContent>
+                        <RadzenSplitButtonItem Text="Processing" Value="Processing" Icon="sync" />
+                        <RadzenSplitButtonItem Text="Shipped" Value="Shipped" Icon="local_shipping" />
+                        <RadzenSplitButtonItem Text="Delivered" Value="Delivered" Icon="check_circle" />
+                    </ChildContent>
+                </RadzenSplitButton>
+            </Template>
+        </RadzenDataGridColumn>
+    </Columns>
+</RadzenDataGrid>

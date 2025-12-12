@@ -32,7 +32,8 @@ namespace Ordering.API.Controllers
                 OrderDate = o.OrderDate,
                 FirstName = o.FirstName,
                 LastName = o.LastName,
-                EmailAddress = o.EmailAddress
+                EmailAddress = o.EmailAddress,
+                Status = o.Status
             });
 
             return Ok(orderDtos);
