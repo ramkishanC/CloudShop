@@ -3,7 +3,7 @@
 
 <RadzenComponents />
 
-<div class="rz-layout">
+<RadzenLayout Style="height: 100vh">
     <RadzenHeader>
         <ChildContent>
             <div class="d-flex align-items-center gap-3 px-3 w-100">
@@ -35,9 +35,9 @@
         <CategorySidebar />
     </RadzenSidebar>
 
-    <RadzenBody>
-        <div class="rz-p-4">
+    <RadzenBody Style="padding: 0; margin: 0;">
+        <div class="rz-p-0">
             @Body
         </div>
     </RadzenBody>
-</div>
+</RadzenLayout>
