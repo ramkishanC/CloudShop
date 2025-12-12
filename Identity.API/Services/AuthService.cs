@@ -83,5 +83,23 @@ namespace Identity.API.Services
 
             return new JwtSecurityTokenHandler().WriteToken(token);
         }
+
+        public async Task<IEnumerable<UserAdminDto>> GetAllUsersAsync() // <-- Change return type
+        {
+            var users = await _repo.GetAllUsersAsync();
+            return _mapper.Map<IEnumerable<UserAdminDto>>(users);
+        }
+
+        public async Task UpdateUserRoleAsync(Guid id, string newRole)
+        {
+            var users = await _repo.GetAllUsersAsync();
+            var user = users.FirstOrDefault(u => u.Id == id);
+
+            if (user != null)
+            {
+                user.Role = newRole;
+                await _repo.UpdateUserAsync(user);
+            }
+        }
     }
 }

@@ -11,6 +11,7 @@ namespace Identity.API.Mapper
             CreateMap<RegisterRequestDto, User>();
             CreateMap<User, UserResponseDto>()
                 .ForMember(d => d.FullName, o => o.MapFrom(s => $"{s.FirstName} {s.LastName}"));
+            CreateMap<User, UserAdminDto>();
         }
     }
 }
