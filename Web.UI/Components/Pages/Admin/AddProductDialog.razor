@@ -1,13 +1,11 @@
 ﻿@using Web.UI.Models
 @using Web.UI.Components.Common
 
-<!-- FIXED: Passing 'args' to OnSubmit -->
-<RadzenTemplateForm TItem="Product" Data="@newProduct" Submit="@(async (Product args) => await OnSubmit(args))">
+<RadzenTemplateForm TItem="Product" Data="@newProduct" Submit="@OnSubmit">
     <RadzenStack Gap="1rem">
 
         <RadzenRow>
             <RadzenColumn Size="6">
-                <!-- FIXED: TagName.Label -> TagName.Span -->
                 <RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.Span">Product Name</RadzenText>
                 <RadzenTextBox @bind-Value="newProduct.Name" Style="width: 100%" Name="Name" />
                 <RadzenRequiredValidator Component="Name" Text="Name is required" />
@@ -22,7 +20,6 @@
         <RadzenRow>
             <RadzenColumn Size="4">
                 <RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.Span">Price ($)</RadzenText>
-                <!-- FIXED: Min="0.01m" (added 'm' for decimal literal) -->
                 <RadzenNumeric @bind-Value="newProduct.Price" Style="width: 100%" Name="Price" Min="0.01m" />
                 <RadzenRequiredValidator Component="Price" Text="Price required" />
             </RadzenColumn>
@@ -32,7 +29,6 @@
             </RadzenColumn>
             <RadzenColumn Size="4">
                 <RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.Span">Discount %</RadzenText>
-                <!-- FIXED: Min="0m" Max="100m" (added 'm' for decimal literals) -->
                 <RadzenNumeric @bind-Value="newProduct.Discount" Style="width: 100%" Name="Discount" Min="0m" Max="100m" />
             </RadzenColumn>
         </RadzenRow>
@@ -44,8 +40,17 @@
         </div>
 
         <div>
-            <RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.Span">Image URL</RadzenText>
-            <RadzenTextBox @bind-Value="newProduct.ImageUrl" Style="width: 100%" Placeholder="http://..." />
+            <RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.Span">Product Image</RadzenText>
+
+            <InputFile OnChange="@LoadFiles" class="form-control" accept="image/png, image/jpeg, image/webp" />
+
+            @if (!string.IsNullOrEmpty(newProduct.ImageBase64))
+            {
+                <div class="mt-2 text-success">
+                    <RadzenIcon Icon="check_circle" /> Image Ready!
+                </div>
+                <img src="@newProduct.ImageBase64" style="width: 100px; height: 100px; object-fit: contain; margin-top: 10px; border: 1px solid #ccc;" />
+            }
         </div>
 
         <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.End" Gap="0.5rem" Class="mt-4">

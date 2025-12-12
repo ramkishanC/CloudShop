@@ -24,11 +24,22 @@ namespace Catalog.API.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult<Product>> CreateProduct(Product product)
+        public async Task<ActionResult<Product>> CreateProduct([FromBody] ProductCreateDto productDto)
         {
+            var product = new Product
+            {
+                Name = productDto.Name,
+                Description = productDto.Description,
+                Price = productDto.Price,
+                StockQuantity = productDto.StockQuantity,
+                ImageBase64 = productDto.ImageBase64,
+
+            };
+
             try
             {
                 var createdProduct = await _service.CreateProductAsync(product);
+
                 return CreatedAtAction(nameof(GetProducts), new { id = createdProduct.Id }, createdProduct);
             }
             catch (ArgumentException ex)

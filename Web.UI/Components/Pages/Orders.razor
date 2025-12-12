@@ -21,9 +21,10 @@ else
             <RadzenDataGridColumn TItem="OrderDto" Property="Id" Title="Order ID" Width="300px" />
             <RadzenDataGridColumn TItem="OrderDto" Property="TotalPrice" Title="Total" FormatString="{0:C}" />
             <RadzenDataGridColumn TItem="OrderDto" Property="EmailAddress" Title="Email Sent To" />
-            <RadzenDataGridColumn TItem="OrderDto" Title="Status">
-                <Template>
-                    <RadzenBadge BadgeStyle="BadgeStyle.Success" Text="Completed" />
+
+            <RadzenDataGridColumn TItem="OrderDto" Property="Status" Title="Status">
+                <Template Context="order">
+                    <RadzenBadge BadgeStyle="@GetStatusColor(order.Status)" Text="@order.Status" />
                 </Template>
             </RadzenDataGridColumn>
         </Columns>

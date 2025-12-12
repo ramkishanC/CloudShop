@@ -43,7 +43,7 @@ namespace Catalog.API.Services
             existing.Description = product.Description;
             existing.StockQuantity = product.StockQuantity;
             existing.Discount = product.Discount;
-            existing.ImageUrl = product.ImageUrl;
+            existing.ImageBase64 = product.ImageBase64;
 
             _repository.UpdateProduct(existing);
             await _repository.SaveChangesAsync();
