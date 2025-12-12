@@ -1,0 +1,35 @@
+﻿@page "/admin/users"
+@layout Web.UI.Components.Layout.MainLayout
+@using Web.UI.DTOs
+@using Web.UI.Routes
+@rendermode InteractiveServer
+
+<RadzenText TextStyle="TextStyle.H3" Class="mb-4">User Management</RadzenText>
+
+<RadzenDataGrid Data="@users" TItem="UserDto" AllowFiltering="true" AllowSorting="true" AllowPaging="true" PageSize="10">
+    <Columns>
+        <RadzenDataGridColumn TItem="UserDto" Property="FirstName" Title="Name">
+            <Template Context="u">@u.FirstName @u.LastName</Template>
+        </RadzenDataGridColumn>
+        <RadzenDataGridColumn TItem="UserDto" Property="Email" Title="Email" />
+
+        <RadzenDataGridColumn TItem="UserDto" Property="Role" Title="Role">
+            <Template Context="user">
+                <RadzenBadge BadgeStyle="@(user.Role == "Admin" ? BadgeStyle.Warning : BadgeStyle.Info)" Text="@user.Role" />
+            </Template>
+        </RadzenDataGridColumn>
+
+        <RadzenDataGridColumn TItem="UserDto" Title="Actions" Sortable="false" Filterable="false">
+            <Template Context="user">
+                @if (user.Role != "Admin")
+                {
+                    <RadzenButton Text="Make Admin" ButtonStyle="ButtonStyle.Warning" Size="ButtonSize.Small" Click="@(() => PromoteUser(user))" />
+                }
+                else
+                {
+                    <RadzenButton Text="Demote" ButtonStyle="ButtonStyle.Light" Size="ButtonSize.Small" Click="@(() => DemoteUser(user))" />
+                }
+            </Template>
+        </RadzenDataGridColumn>
+    </Columns>
+</RadzenDataGrid>

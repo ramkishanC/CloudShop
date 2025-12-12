@@ -9,5 +9,6 @@
         public string LastName { get; set; }
         public string EmailAddress { get; set; }
         public DateTime OrderDate { get; set; } = DateTime.UtcNow;
+        public string Status { get; set; } = "Pending";
     }
 }

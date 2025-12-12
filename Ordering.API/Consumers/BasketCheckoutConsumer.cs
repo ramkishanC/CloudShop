@@ -26,7 +26,8 @@ namespace Ordering.API.Consumers
                 TotalPrice = context.Message.TotalPrice,
                 FirstName = context.Message.FirstName,
                 LastName = context.Message.LastName,
-                EmailAddress = context.Message.EmailAddress
+                EmailAddress = context.Message.EmailAddress,
+                Status = "Pending"
             };
 
             _context.Orders.Add(order);

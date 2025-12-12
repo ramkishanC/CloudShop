@@ -10,6 +10,11 @@
             public const string Login = Base + "/auth/login";
             public const string Register = Base + "/auth/register";
         }
+        public static class Users
+        {
+            public const string GetAll = Base + "/auth/users";
+            public static string UpdateRole(Guid id) => $"{Base}/auth/users/{id}/role";
+        }
         public static class Basket
         {
             public const string BaseRoute = Base + "/basket";
@@ -31,9 +36,15 @@
         public static class Admin
         {
             public const string Stats = Base + "/admin/stats";
+
             public const string BulkUpdate = Base + "/products/bulk";
+
             public const string UpdateProduct = Base + "/products";
+
             public const string CreateProduct = Base + "/products";
+
+            public const string GetAllOrders = Base + "/admin/orders";
+            public static string UpdateOrderStatus(Guid id) => $"{Base}/admin/orders/{id}/status";
         }
     }
 }
