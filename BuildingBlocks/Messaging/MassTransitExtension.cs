@@ -21,8 +21,8 @@ namespace BuildingBlocks.Messaging
                 //connect to RabbitMQ (running in docker)
                 x.UsingRabbitMq((context, cfg) =>
                 {
-                    cfg.Host("localhost", "/", h =>
-                    {
+                    var host = configuration["EventBusSettings:HostAddress"] ?? "localhost";
+                    cfg.Host(host, "/", h => {
                         h.Username("guest");
                         h.Password("guest");
                     });
