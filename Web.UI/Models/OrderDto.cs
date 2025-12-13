@@ -3,6 +3,7 @@
     public class OrderDto
     {
         public Guid Id { get; set; }
+        public string UserName { get; set; } = string.Empty;
         public decimal TotalPrice { get; set; }
         public DateTime OrderDate { get; set; }
         public string FirstName { get; set; } = "";
