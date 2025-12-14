@@ -3,12 +3,29 @@
 @rendermode InteractiveServer
 
 <RadzenText TextStyle="TextStyle.H3" TagName="TagName.H1" Class="my-4">
-    CloudShop Products
+    @if (!string.IsNullOrEmpty(CategoryFilter))
+    {
+        <span>@CategoryFilter Products</span>
+    }
+    else
+    {
+        <span>CloudShop Products</span>
+    }
 </RadzenText>
 
 @if (products == null)
 {
     <RadzenProgressBar Value="100" ShowValue="false" Mode="ProgressBarMode.Indeterminate" />
+}
+else if (!products.Any())
+{
+    <RadzenAlert Severity="AlertSeverity.Warning" Variant="Variant.Flat">
+        No products found @if (!string.IsNullOrEmpty(CategoryFilter)) {
+        <span>for the category **@CategoryFilter**</span>
+    }
+.
+</RadzenAlert>
+<RadzenButton Text="View All Products" Click="@(() => Nav.NavigateTo("/"))" ButtonStyle="ButtonStyle.Secondary" Class="mt-3" />
 }
 else
 {

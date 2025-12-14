@@ -1,0 +1,48 @@
+﻿@page "/order-confirmation"
+@using Web.UI.Models
+@rendermode InteractiveServer
+
+<div class="d-flex flex-column align-items-center justify-content-center mt-5">
+
+    @if (latestOrder == null)
+    {
+        <RadzenText>Locating your order...</RadzenText>
+        <RadzenProgressBar Mode="ProgressBarMode.Indeterminate" />
+    }
+    else
+    {
+        <RadzenCard Class="p-5 text-center" Style="max-width: 600px;">
+
+            @if (latestOrder.Status == "Paid")
+            {
+                <RadzenIcon Icon="check_circle" Style="font-size: 4rem; color: var(--rz-success);" />
+                <RadzenText TextStyle="TextStyle.H3" Class="mt-3 text-success">Order Confirmed!</RadzenText>
+                <RadzenText TextStyle="TextStyle.Body1">Thank you, <strong>@latestOrder.FirstName</strong>.</RadzenText>
+                <RadzenText TextStyle="TextStyle.Body1">Your payment of <strong>@latestOrder.TotalPrice.ToString("C")</strong> has been processed successfully.</RadzenText>
+
+                <div class="mt-4 bg-light p-3 rounded border">
+                    <small class="text-muted">Transaction ID</small><br />
+                    <span style="font-family: monospace;">@Guid.NewGuid()</span>
+                </div>
+            }
+            else if (latestOrder.Status == "Cancelled")
+            {
+                <RadzenIcon Icon="error" Style="font-size: 4rem; color: var(--rz-danger);" />
+                <RadzenText TextStyle="TextStyle.H3" Class="mt-3 text-danger">Payment Failed</RadzenText>
+                <RadzenText TextStyle="TextStyle.Body1">We could not process your payment.</RadzenText>
+            }
+            else
+            {
+                <RadzenProgressBar Value="100" ShowValue="false" Mode="ProgressBarMode.Indeterminate" Style="height: 10px;" Class="mb-3" />
+                <RadzenText TextStyle="TextStyle.H4" Class="text-primary">Processing Payment...</RadzenText>
+                <RadzenText TextStyle="TextStyle.Body2" Class="text-muted">Please wait while we contact your bank (Mocking Delay)...</RadzenText>
+            }
+
+            <div class="mt-5">
+                <RadzenButton Text="View My Orders" Click="@(() => Nav.NavigateTo("/orders"))" ButtonStyle="ButtonStyle.Primary" />
+                <RadzenButton Text="Continue Shopping" Click="@(() => Nav.NavigateTo("/"))" ButtonStyle="ButtonStyle.Light" Class="ms-2" />
+            </div>
+
+        </RadzenCard>
+    }
+</div>

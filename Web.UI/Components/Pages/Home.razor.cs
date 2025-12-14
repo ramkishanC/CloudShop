@@ -19,7 +19,15 @@ namespace Web.UI.Components.Pages
 
         private List<Product>? products;
 
-        protected override async Task OnInitializedAsync()
+        [SupplyParameterFromQuery(Name = "category")]
+        public string? CategoryFilter { get; set; }
+
+        protected override async Task OnParametersSetAsync()
+        {
+            await LoadProducts();
+        }
+
+        private async Task LoadProducts()
         {
             if (!UserState.IsLoggedIn)
             {
@@ -29,11 +37,24 @@ namespace Web.UI.Components.Pages
 
             try
             {
-                products = await Http.GetFromJsonAsync<List<Product>>(ApiRoutes.Products.GetAll);
+                string url = ApiRoutes.Products.GetAll;
+
+                if (!string.IsNullOrEmpty(CategoryFilter))
+                {
+                    url = $"{ApiRoutes.Products.GetAll}?category={CategoryFilter}";
+                }
+
+                products = await Http.GetFromJsonAsync<List<Product>>(url);
+
+                if (products == null)
+                {
+                    products = new List<Product>();
+                }
             }
             catch (Exception ex)
             {
                 Console.WriteLine($"Error loading products: {ex.Message}");
+                products = new List<Product>();
             }
         }
 
@@ -46,7 +67,7 @@ namespace Web.UI.Components.Pages
             {
                 var url = ApiRoutes.Basket.GetByUserName(userName);
                 basket = await Http.GetFromJsonAsync<ShoppingCart>(url)
-                         ?? new ShoppingCart { UserName = userName };
+                             ?? new ShoppingCart { UserName = userName };
             }
             catch
             {

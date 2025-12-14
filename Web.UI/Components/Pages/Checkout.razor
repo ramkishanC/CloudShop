@@ -1,0 +1,90 @@
+﻿@page "/checkout"
+@using Web.UI.Models
+@rendermode InteractiveServer
+
+<RadzenText TextStyle="TextStyle.H3" Class="mb-4">Secure Checkout</RadzenText>
+
+<div class="row">
+    <div class="col-md-8">
+        <RadzenTemplateForm TItem="CheckoutViewModel"
+                            Data="@model"
+                            Submit="HandleCheckout">
+            <RadzenCard class="mb-4">
+                <RadzenText TextStyle="TextStyle.H5" Class="mb-3">1. Shipping Details</RadzenText>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.Span">First Name</RadzenText>
+                        <RadzenTextBox @bind-Value="model.FirstName" class="w-100" Name="FirstName" />
+                        <RadzenRequiredValidator Component="FirstName" Text="Required" />
+                    </div>
+                    <div class="col-md-6">
+                        <RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.Span">Last Name</RadzenText>
+                        <RadzenTextBox @bind-Value="model.LastName" class="w-100" Name="LastName" />
+                        <RadzenRequiredValidator Component="LastName" Text="Required" />
+                    </div>
+                    <div class="col-12">
+                        <RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.Span">Email</RadzenText>
+                        <RadzenTextBox @bind-Value="model.EmailAddress" class="w-100" Name="Email" />
+                        <RadzenRequiredValidator Component="Email" Text="Required" />
+                        <RadzenEmailValidator Component="Email" Text="Invalid email" />
+                    </div>
+                    <div class="col-12">
+                        <RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.Span">Address</RadzenText>
+                        <RadzenTextBox @bind-Value="model.Address" class="w-100" Name="Address" />
+                        <RadzenRequiredValidator Component="Address" Text="Required" />
+                    </div>
+                </div>
+            </RadzenCard>
+
+            <RadzenCard class="mb-4">
+                <RadzenText TextStyle="TextStyle.H5" Class="mb-3">2. Payment Method (Mock)</RadzenText>
+
+                <div class="alert alert-info">
+                    <RadzenIcon Icon="info" /> <strong>Demo Mode:</strong> No actual money will be deducted. Enter dummy data.
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-12">
+                        <RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.Span">Name on Card</RadzenText>
+                        <RadzenTextBox @bind-Value="model.CardName" class="w-100" Name="CardName" />
+                        <RadzenRequiredValidator Component="CardName" Text="Required" />
+                    </div>
+                    <div class="col-md-6">
+                        <RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.Span">Card Number</RadzenText>
+                        <RadzenMask Mask="**** **** **** ****" Pattern="[^0-9]" Placeholder="0000 0000 0000 0000" @bind-Value="model.CardNumber" Name="CardNum" class="w-100" />
+                        <RadzenRequiredValidator Component="CardNum" Text="Required" />
+                    </div>
+                    <div class="col-md-3">
+                        <RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.Span">Expiry</RadzenText>
+                        <RadzenTextBox Placeholder="MM/YY" @bind-Value="model.Expiration" class="w-100" Name="Expiry" />
+                        <RadzenRequiredValidator Component="Expiry" Text="Required" />
+                    </div>
+                    <div class="col-md-3">
+                        <RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.Span">CVV</RadzenText>
+                        <RadzenTextBox MaxLength="3" @bind-Value="model.CVV" class="w-100" Name="CVV" />
+                        <RadzenRequiredValidator Component="CVV" Text="Required" />
+                    </div>
+                </div>
+            </RadzenCard>
+
+            <div class="d-flex justify-content-end">
+                <RadzenButton ButtonType="ButtonType.Submit" Text="Place Order" Icon="check_circle" ButtonStyle="ButtonStyle.Success" Size="ButtonSize.Large" IsBusy="@isProcessing" />
+            </div>
+        </RadzenTemplateForm>
+    </div>
+
+    <div class="col-md-4">
+        <RadzenCard>
+            <RadzenText TextStyle="TextStyle.H5">Order Summary</RadzenText>
+            <hr />
+            <div class="d-flex justify-content-between">
+                <span>Total Items:</span>
+                <strong>@cartCount</strong>
+            </div>
+            <div class="d-flex justify-content-between mt-2">
+                <span>Total Amount:</span>
+                <strong class="text-success" style="font-size: 1.2rem;">@totalPrice.ToString("C")</strong>
+            </div>
+        </RadzenCard>
+    </div>
+</div>
