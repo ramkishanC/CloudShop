@@ -1,0 +1,58 @@
+﻿@page "/wishlist"
+@using Web.UI.DTOs
+@using Web.UI.Models
+@using Web.UI.Routes
+@rendermode InteractiveServer
+
+<RadzenText TextStyle="TextStyle.H3" Class="mb-4">My Wishlist ❤️</RadzenText>
+
+@if (isLoading)
+{
+    <RadzenStack Orientation="Orientation.Vertical" JustifyContent="JustifyContent.Center" AlignItems="AlignItems.Center" Class="py-5">
+        <RadzenProgressBar Value="100" Mode="ProgressBarMode.Indeterminate" Style="width: 200px;" />
+        <RadzenText TextStyle="TextStyle.Body1" Class="mt-2">Loading your saved items...</RadzenText>
+    </RadzenStack>
+}
+else if (wishlistItems == null || !wishlistItems.Any())
+{
+    <RadzenStack Orientation="Orientation.Vertical" JustifyContent="JustifyContent.Center" AlignItems="AlignItems.Center" Class="py-5">
+        <RadzenAlert Severity="AlertSeverity.Info" Variant="Variant.Flat" Class="mb-3" Style="width: 100%; max-width: 400px; text-align: center;">
+            <RadzenIcon Icon="favorite_border" Style="font-size: 2rem;" />
+            <div class="mt-2">Your wishlist is empty.</div>
+            <div class="mt-1">Add products to save them for later!</div>
+        </RadzenAlert>
+        <RadzenButton Text="Browse Products" Click="@(() => Nav.NavigateTo(PageRoutes.Home))" ButtonStyle="ButtonStyle.Secondary" Class="mt-3" />
+    </RadzenStack>
+}
+else
+{
+    <RadzenDataList WrapItems="true" AllowPaging="true" Data="@wishlistItems" TItem="WishlistResponse" PageSize="6">
+        <Template Context="item">
+            <RadzenCard Style="width: 300px; margin: 10px; position: relative;">
+
+                @* Remove Button *@
+                <RadzenButton Icon="close" ButtonStyle="ButtonStyle.Danger" Size="ButtonSize.ExtraSmall"
+                              Class="rz-border-radius-10"
+                              Style="position: absolute; top: 10px; right: 10px; z-index: 10;"
+                              Click="@(args => RemoveFromWishlist(item))"
+                              @onclick:stopPropagation="true" />
+
+                @* Product Content *@
+                <RadzenStack Orientation="Orientation.Vertical" AlignItems="AlignItems.Center" Gap="1rem"
+                             Style="cursor: pointer;" @onclick="@(() => Nav.NavigateTo($"/product/{item.ProductId}"))">
+
+                    <RadzenImage Path="@item.ProductImage" Style="width: 100px; height: 100px; object-fit: contain;" />
+                    <RadzenText TextStyle="TextStyle.H6" Class="text-center">@item.ProductName</RadzenText>
+
+                    <RadzenText TextStyle="TextStyle.H5" Class="rz-color-primary">
+                        Saved Price: @item.ProductPrice.ToString("C")
+                    </RadzenText>
+
+                    <RadzenButton Text="Add to Cart" Icon="shopping_cart" ButtonStyle="ButtonStyle.Primary"
+                                  Click="@(args => AddToCart(item.ProductId, item.ProductName, item.ProductPrice))"
+                                  @onclick:stopPropagation="true" />
+                </RadzenStack>
+            </RadzenCard>
+        </Template>
+    </RadzenDataList>
+}

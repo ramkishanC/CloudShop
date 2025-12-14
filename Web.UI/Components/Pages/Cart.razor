@@ -11,7 +11,13 @@
 else if (basket.Items == null || !basket.Items.Any())
 {
     <RadzenAlert Severity="AlertSeverity.Info" Variant="Variant.Flat">Your cart is empty.</RadzenAlert>
-    <RadzenButton Text="Browse Products" Click="@(() => Nav.NavigateTo("/"))" ButtonStyle="ButtonStyle.Secondary" Class="mt-3" />
+
+    <RadzenStack Orientation="Orientation.Horizontal" Gap="1rem" Class="mt-3">
+        <RadzenButton Text="Browse Products" Click="@(() => Nav.NavigateTo("/"))" ButtonStyle="ButtonStyle.Secondary" />
+
+        <RadzenButton Text="View Wishlist" Icon="favorite_border" ButtonStyle="ButtonStyle.Light"
+                      Click="@(() => Nav.NavigateTo("/wishlist"))" />
+    </RadzenStack>
 }
 else
 {
@@ -33,6 +39,10 @@ else
     </div>
 
     <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.End" Gap="1rem" Class="mt-4">
+
+        <RadzenButton Text="View Wishlist" Icon="favorite_border" ButtonStyle="ButtonStyle.Light"
+                      Click="@(() => Nav.NavigateTo("/wishlist"))" />
+
         <RadzenButton Text="Continue Shopping" ButtonStyle="ButtonStyle.Light"
                       Click="@(() => Nav.NavigateTo("/"))" />
 
