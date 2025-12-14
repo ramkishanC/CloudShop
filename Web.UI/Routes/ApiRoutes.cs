@@ -46,5 +46,11 @@
             public const string GetAllOrders = Base + "/admin/orders";
             public static string UpdateOrderStatus(Guid id) => $"{Base}/admin/orders/{id}/status";
         }
+        public static class Wishlist
+        {
+            public const string BaseRoute = Base + "/wishlist";
+            public static string Get(string userName) => $"{BaseRoute}/{userName}";
+            public static string Remove(string userName, Guid productId) => $"{BaseRoute}/{userName}/{productId}";
+        }
     }
 }

@@ -11,5 +11,6 @@ namespace Catalog.API.Data
         }
 
         public DbSet<Product> Products { get; set; }
+        public DbSet<WishlistItem> Wishlist { get; set; }
     }
 }

@@ -22,12 +22,32 @@
         public async Task<T?> PostAsync<T>(string url, object payload)
         {
             var res = await _http.PostAsJsonAsync(url, payload);
+
             if (!res.IsSuccessStatusCode)
             {
                 try { return await res.Content.ReadFromJsonAsync<T>(); }
                 catch { return default; }
             }
-            return await res.Content.ReadFromJsonAsync<T>();
+
+            if (res.Content.Headers.ContentLength == 0)
+            {
+                return default;
+            }
+
+            try
+            {
+                return await res.Content.ReadFromJsonAsync<T>();
+            }
+            catch (System.Text.Json.JsonException)
+            {
+                return default;
+            }
+        }
+
+        public async Task<bool> DeleteAsync(string url)
+        {
+            var res = await _http.DeleteAsync(url);
+            return res.IsSuccessStatusCode;
         }
     }
 }
