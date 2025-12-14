@@ -40,7 +40,8 @@ namespace Catalog.API.Controllers
                 Price = productDto.Price,
                 StockQuantity = productDto.StockQuantity,
                 ImageBase64 = productDto.ImageBase64,
-                Category = productDto.Category
+                Category = productDto.Category,
+                Discount = productDto.Discount
 
             };
 
