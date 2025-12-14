@@ -1,5 +1,6 @@
 ﻿@page "/product/{Id:guid}"
 @using Web.UI.Components.Common
+@using Web.UI.Components.Pages  @* ✅ Ensure this namespace is included *@
 @using Web.UI.Models
 @using Web.UI.Routes
 @rendermode InteractiveServer
@@ -20,14 +21,13 @@ else
 {
     <RadzenButton Icon="arrow_back" Text="Back to Products" Click="@(() => Nav.NavigateTo("/"))" ButtonStyle="ButtonStyle.Light" Class="mb-4" />
 
+    @* 1. Product Details Section *@
     <RadzenCard>
         <RadzenRow>
-            <!-- Left Column: Image -->
             <RadzenColumn Size="12" SizeMD="6">
                 <RadzenImage Path="@product.ImageBase64" Style="width: 100%; max-height: 500px; object-fit: contain; border-radius: 8px; border: 1px solid #eee;" />
             </RadzenColumn>
 
-            <!-- Right Column: Details -->
             <RadzenColumn Size="12" SizeMD="6">
                 <RadzenStack Gap="1rem">
                     <RadzenText TextStyle="TextStyle.Overline" Class="rz-color-primary-light">@product.Category</RadzenText>
@@ -62,4 +62,5 @@ else
             </RadzenColumn>
         </RadzenRow>
     </RadzenCard>
+    <ProductReviews ProductId="@product.Id" />
 }

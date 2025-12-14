@@ -20,6 +20,16 @@ namespace Catalog.API.Mapper
             CreateMap<WishlistItem, WishlistResponseDto>();
 
             CreateMap<AddWishlistDto, WishlistItem>();
+
+            CreateMap<CreateReviewDto, Review>()
+                .ForMember(dest => dest.Id, opt => opt.Ignore())
+                .ForMember(dest => dest.CreatedAt, opt => opt.Ignore())
+                .ForMember(dest => dest.HelpfulCount, opt => opt.Ignore())
+                .ForMember(dest => dest.IsVerifiedPurchase, opt => opt.Ignore())
+                .ForMember(dest => dest.IsApproved, opt => opt.MapFrom(src => true));
+
+            CreateMap<Review, ReviewResponseDto>()
+                .ForMember(dest => dest.SellerReply, opt => opt.Ignore());
         }
     }
 }
