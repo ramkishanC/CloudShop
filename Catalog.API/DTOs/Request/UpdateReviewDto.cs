@@ -3,7 +3,7 @@
     public class UpdateReviewDto
     {
         public Guid ReviewId { get; set; }
-        public Guid UserId { get; set; } // Security: Check if this user owns the review
+        public Guid UserId { get; set; }
 
         [System.ComponentModel.DataAnnotations.Range(1, 5)]
         public int Rating { get; set; }

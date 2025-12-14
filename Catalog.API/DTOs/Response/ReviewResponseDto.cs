@@ -9,14 +9,11 @@
         public string? Title { get; set; }
         public string Comment { get; set; } = string.Empty;
 
-        // Metadata
         public bool IsVerifiedPurchase { get; set; }
-        public bool IsSellerReply { get; set; } // UI needs to know to style this differently
+        public bool IsSellerReply { get; set; }
         public int HelpfulCount { get; set; }
         public DateTime CreatedAt { get; set; }
 
-        // ✅ The Seller Reply (if one exists)
-        // We nest it here so the UI gets the review + reply in one object
         public ReviewResponseDto? SellerReply { get; set; }
     }
 }

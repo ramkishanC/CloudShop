@@ -9,7 +9,7 @@ namespace Catalog.API.DTOs.Request
         public string UserName { get; set; } = string.Empty;
 
         [Range(1, 5)]
-        public int Rating { get; set; } // For replies, this might be ignored or set to 0
+        public int Rating { get; set; }
         public string? Title { get; set; }
         public string Comment { get; set; } = string.Empty;
 
