@@ -16,13 +16,6 @@ namespace Catalog.API.Controllers
             _service = service;
         }
 
-        [HttpGet]
-        public async Task<ActionResult<IEnumerable<Product>>> GetProducts()
-        {
-            var products = await _service.GetAllProductsAsync();
-            return Ok(products);
-        }
-
         [HttpGet("{id}")]
         public async Task<ActionResult<Product>> GetProductById(Guid id)
         {
@@ -47,6 +40,7 @@ namespace Catalog.API.Controllers
                 Price = productDto.Price,
                 StockQuantity = productDto.StockQuantity,
                 ImageBase64 = productDto.ImageBase64,
+                Category = productDto.Category
 
             };
 
@@ -110,6 +104,19 @@ namespace Catalog.API.Controllers
         public async Task<ActionResult<IEnumerable<Product>>> GetProductsByCategory(string category)
         {
             var products = await _service.GetProductsByCategoryAsync(category);
+            return Ok(products);
+        }
+
+        [HttpGet]
+        public async Task<ActionResult<IEnumerable<Product>>> GetProducts([FromQuery] string? category)
+        {
+            if (!string.IsNullOrEmpty(category))
+            {
+                var filteredProducts = await _service.GetProductsByCategoryAsync(category);
+                return Ok(filteredProducts);
+            }
+
+            var products = await _service.GetAllProductsAsync();
             return Ok(products);
         }
     }

@@ -32,28 +32,11 @@ else
         <RadzenText TextStyle="TextStyle.H5">Total: @basket.TotalPrice.ToString("C")</RadzenText>
     </div>
 
-    <RadzenCard Class="mt-5" Style="max-width: 600px;">
-        <RadzenText TextStyle="TextStyle.H5" Class="mb-3">Checkout Details</RadzenText>
+    <RadzenStack Orientation="Orientation.Horizontal" JustifyContent="JustifyContent.End" Gap="1rem" Class="mt-4">
+        <RadzenButton Text="Continue Shopping" ButtonStyle="ButtonStyle.Light"
+                      Click="@(() => Nav.NavigateTo("/"))" />
 
-        <RadzenStack Gap="1rem">
-            <RadzenRow>
-                <RadzenColumn Size="6">
-                    <RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.Span">First Name</RadzenText>
-                    <RadzenTextBox @bind-Value="checkoutDto.FirstName" Style="width: 100%" />
-                </RadzenColumn>
-                <RadzenColumn Size="6">
-                    <RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.Span">Last Name</RadzenText>
-                    <RadzenTextBox @bind-Value="checkoutDto.LastName" Style="width: 100%" />
-                </RadzenColumn>
-            </RadzenRow>
-
-            <div>
-                <RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.Span">Email (Username)</RadzenText>
-                <RadzenTextBox @bind-Value="checkoutDto.UserName" Disabled="true" Style="width: 100%" />
-            </div>
-
-            <RadzenButton Text="Checkout Now" Icon="check_circle" ButtonStyle="ButtonStyle.Success"
-                          Click="@Checkout" Disabled="@isCheckingOut" />
-        </RadzenStack>
-    </RadzenCard>
+        <RadzenButton Text="Proceed to Checkout" Icon="arrow_forward" ButtonStyle="ButtonStyle.Success"
+                      Click="@(() => Nav.NavigateTo("/checkout"))" />
+    </RadzenStack>
 }
