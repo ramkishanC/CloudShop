@@ -32,7 +32,7 @@ namespace Payment.Consumers
 
             //  Mock Processing Logic
             await Task.Delay(2000);
-            bool paymentSuccess = context.Message.TotalPrice < 10000;
+            bool paymentSuccess = context.Message.TotalPrice < 50000;
             string transactionId = Guid.NewGuid().ToString();
 
             // Save Record to DB
