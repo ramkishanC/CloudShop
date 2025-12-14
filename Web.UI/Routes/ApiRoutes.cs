@@ -52,5 +52,12 @@
             public static string Get(string userName) => $"{BaseRoute}/{userName}";
             public static string Remove(string userName, Guid productId) => $"{BaseRoute}/{userName}/{productId}";
         }
+
+        public static class Reviews
+        {
+            public const string BaseRoute = Base + "/reviews";
+            public static string Get(Guid productId) => $"{BaseRoute}/{productId}";
+            public static string GetSummary(Guid productId) => $"{BaseRoute}/summary/{productId}";
+        }
     }
 }

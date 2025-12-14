@@ -19,6 +19,7 @@ builder.Services.AddScoped<ApiClient>();
 builder.Services.AddScoped<IAuthUiService, AuthUiService>();
 builder.Services.AddScoped<IBasketService, BasketService>();
 builder.Services.AddScoped<IWishlistService, WishlistService>();
+builder.Services.AddScoped<IReviewService, ReviewService>();
 
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
