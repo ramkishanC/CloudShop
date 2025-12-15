@@ -35,10 +35,10 @@ namespace Web.UI.Services
             await _apiClient.DeleteAsync(url);
         }
 
-        public async Task CheckoutAsync(BasketCheckoutDto checkoutDto)
+        public async Task<bool> CheckoutAsync(BasketCheckoutDto checkoutDto)
         {
             var url = ApiRoutes.Basket.Checkout;
-            await _apiClient.PostAsync<object>(url, checkoutDto);
+            return await _apiClient.PostAsync(url, checkoutDto);
         }
 
         public async Task AddProductToBasketAsync(string userName, Guid productId, string productName, decimal price, int quantity = 1)

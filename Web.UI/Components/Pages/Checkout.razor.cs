@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Components;
 using Radzen;
+using Web.UI.Interfaces;
 using Web.UI.Models;
 using Web.UI.Routes;
 using Web.UI.Services;
@@ -8,7 +9,7 @@ namespace Web.UI.Components.Pages
 {
     public partial class Checkout
     {
-        [Inject] protected HttpClient Http { get; set; } = default!;
+        [Inject] protected IBasketService BasketService { get; set; } = default!;
         [Inject] protected NavigationManager Nav { get; set; } = default!;
         [Inject] protected NotificationService Notify { get; set; } = default!;
 
@@ -23,7 +24,7 @@ namespace Web.UI.Components.Pages
 
             try
             {
-                var basket = await Http.GetFromJsonAsync<ShoppingCart>(ApiRoutes.Basket.GetByUserName(userName));
+                var basket = await BasketService.GetBasketAsync(userName);
                 if (basket != null)
                 {
                     totalPrice = basket.TotalPrice;
@@ -46,11 +47,20 @@ namespace Web.UI.Components.Pages
                     FirstName = model.FirstName,
                     LastName = model.LastName,
                     EmailAddress = model.EmailAddress,
+
+                    AddressLine = model.Address,
+                    Country = model.Country,
+                    State = model.State,
+                    ZipCode = model.ZipCode,
+
+                    CardName = model.CardName,
+                    CardNumber = model.CardNumber,
+                    Expiration = model.Expiration,
+                    CVV = model.CVV
                 };
 
-                var response = await Http.PostAsJsonAsync(ApiRoutes.Basket.Checkout, dto);
-
-                if (response.IsSuccessStatusCode)
+                var success = await BasketService.CheckoutAsync(dto);
+                if (success)
                 {
                     Nav.NavigateTo("/order-confirmation");
                 }

@@ -6,9 +6,8 @@
 
 <div class="row">
     <div class="col-md-8">
-        <RadzenTemplateForm TItem="CheckoutViewModel"
-                            Data="@model"
-                            Submit="HandleCheckout">
+        <RadzenTemplateForm TItem="CheckoutViewModel" Data="@model" Submit="HandleCheckout">
+
             <RadzenCard class="mb-4">
                 <RadzenText TextStyle="TextStyle.H5" Class="mb-3">1. Shipping Details</RadzenText>
                 <div class="row g-3">
@@ -29,20 +28,34 @@
                         <RadzenEmailValidator Component="Email" Text="Invalid email" />
                     </div>
                     <div class="col-12">
-                        <RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.Span">Address</RadzenText>
+                        <RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.Span">Street Address</RadzenText>
                         <RadzenTextBox @bind-Value="model.Address" class="w-100" Name="Address" />
                         <RadzenRequiredValidator Component="Address" Text="Required" />
+                    </div>
+
+                    <div class="col-md-4">
+                        <RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.Span">Country</RadzenText>
+                        <RadzenTextBox @bind-Value="model.Country" class="w-100" Name="Country" />
+                        <RadzenRequiredValidator Component="Country" Text="Required" />
+                    </div>
+                    <div class="col-md-4">
+                        <RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.Span">State / Province</RadzenText>
+                        <RadzenTextBox @bind-Value="model.State" class="w-100" Name="State" />
+                        <RadzenRequiredValidator Component="State" Text="Required" />
+                    </div>
+                    <div class="col-md-4">
+                        <RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.Span">Zip / Postal Code</RadzenText>
+                        <RadzenTextBox @bind-Value="model.ZipCode" class="w-100" Name="ZipCode" />
+                        <RadzenRequiredValidator Component="ZipCode" Text="Required" />
                     </div>
                 </div>
             </RadzenCard>
 
             <RadzenCard class="mb-4">
                 <RadzenText TextStyle="TextStyle.H5" Class="mb-3">2. Payment Method (Mock)</RadzenText>
-
                 <div class="alert alert-info">
                     <RadzenIcon Icon="info" /> <strong>Demo Mode:</strong> No actual money will be deducted. Enter dummy data.
                 </div>
-
                 <div class="row g-3">
                     <div class="col-12">
                         <RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.Span">Name on Card</RadzenText>

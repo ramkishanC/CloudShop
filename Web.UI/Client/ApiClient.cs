@@ -62,5 +62,11 @@ namespace Web.UI.Client
             var res = await _http.DeleteAsync(url);
             return res.IsSuccessStatusCode;
         }
+
+        public async Task<bool> PostAsync(string url, object payload)
+        {
+            var res = await _http.PostAsJsonAsync(url, payload);
+            return res.IsSuccessStatusCode;
+        }
     }
 }

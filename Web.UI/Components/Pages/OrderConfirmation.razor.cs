@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Components;
 using Radzen;
+using Web.UI.Interfaces;
 using Web.UI.Models;
 using Web.UI.Routes;
 using Web.UI.Services;
@@ -8,7 +9,7 @@ namespace Web.UI.Components.Pages
 {
     public partial class OrderConfirmation : IDisposable
     {
-        [Inject] protected HttpClient Http { get; set; } = default!;
+        [Inject] protected IOrderService OrderService { get; set; } = default!;
         [Inject] protected NavigationManager Nav { get; set; } = default!;
 
         private OrderDto? latestOrder;
@@ -37,13 +38,14 @@ namespace Web.UI.Components.Pages
             try
             {
                 var userName = UserState.CurrentUser;
-                var orders = await Http.GetFromJsonAsync<List<OrderDto>>(ApiRoutes.Orders.GetByUserName(userName));
+
+                var orders = await OrderService.GetMyOrdersAsync(userName);
 
                 latestOrder = orders?.OrderByDescending(o => o.OrderDate).FirstOrDefault();
             }
             catch (Exception ex)
             {
-                Console.WriteLine(ex.Message);
+                Console.WriteLine($"Error fetching order: {ex.Message}");
             }
         }
 
