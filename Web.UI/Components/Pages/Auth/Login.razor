@@ -14,7 +14,7 @@
     <Loader IsLoading="_isLoading" Fullscreen="true" Text="Signing In..." />
     <AlertError @ref="_alertError" />
 
-    <RadzenTemplateForm TItem="LoginRequestDto" Data="@_model" Submit="@(async (LoginRequestDto args) => await OnLogin(args))">
+    <RadzenTemplateForm TItem="LoginRequestDto" Data="@_model" Submit="@OnLogin">
         <RadzenStack Gap="1.5rem">
 
             <div>

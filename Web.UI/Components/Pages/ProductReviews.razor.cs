@@ -49,7 +49,7 @@ namespace Web.UI.Components.Pages
 
             args.ProductId = ProductId;
             args.UserName = UserState.CurrentUser;
-            args.UserId = Guid.NewGuid(); // Or fetch from real user state
+            args.UserId = UserState.CurrentUserId;
 
             try
             {
