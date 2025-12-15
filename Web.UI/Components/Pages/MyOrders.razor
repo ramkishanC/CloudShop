@@ -1,0 +1,58 @@
+﻿@page "/my-orders"
+@using Web.UI.Models
+@rendermode InteractiveServer
+
+<RadzenText TextStyle="TextStyle.H3" Class="mb-4">My Orders</RadzenText>
+
+@if (isLoading)
+{
+    <RadzenProgressBar Mode="ProgressBarMode.Indeterminate" />
+}
+else if (!orders.Any())
+{
+    <RadzenAlert Severity="AlertSeverity.Info" Variant="Variant.Flat">
+        You haven't placed any orders yet.
+    </RadzenAlert>
+    <RadzenButton Text="Start Shopping" Click="@(() => Nav.NavigateTo("/"))" ButtonStyle="ButtonStyle.Primary" Class="mt-3" />
+}
+else
+{
+    <RadzenDataGrid Data="@orders" TItem="OrderDto" AllowSorting="true" AllowPaging="true" PageSize="10" Class="rz-shadow-3">
+        <Columns>
+            <RadzenDataGridColumn TItem="OrderDto" Property="Id" Title="Order ID" Width="300px">
+                <Template Context="order">
+                    <span class="text-muted" style="font-family: monospace;">@order.Id</span>
+                </Template>
+            </RadzenDataGridColumn>
+
+            <RadzenDataGridColumn TItem="OrderDto" Property="OrderDate" Title="Date">
+                <Template Context="order">
+                    @order.OrderDate.ToLocalTime().ToString("MMM dd, yyyy HH:mm")
+                </Template>
+            </RadzenDataGridColumn>
+
+            <RadzenDataGridColumn TItem="OrderDto" Property="TotalPrice" Title="Total">
+                <Template Context="order">
+                    <strong class="text-primary">@order.TotalPrice.ToString("C")</strong>
+                </Template>
+            </RadzenDataGridColumn>
+
+            <RadzenDataGridColumn TItem="OrderDto" Property="Status" Title="Status">
+                <Template Context="order">
+                    @if (order.Status == "Paid")
+                    {
+                        <RadzenBadge BadgeStyle="BadgeStyle.Success" Text="Paid" IsPill="true" />
+                    }
+                    else if (order.Status == "Cancelled")
+                    {
+                        <RadzenBadge BadgeStyle="BadgeStyle.Danger" Text="Cancelled" IsPill="true" />
+                    }
+                    else
+                    {
+                        <RadzenBadge BadgeStyle="BadgeStyle.Warning" Text="@order.Status" IsPill="true" />
+                    }
+                </Template>
+            </RadzenDataGridColumn>
+        </Columns>
+    </RadzenDataGrid>
+}

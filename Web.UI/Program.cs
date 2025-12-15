@@ -20,6 +20,7 @@ builder.Services.AddScoped<IAuthUiService, AuthUiService>();
 builder.Services.AddScoped<IBasketService, BasketService>();
 builder.Services.AddScoped<IWishlistService, WishlistService>();
 builder.Services.AddScoped<IReviewService, ReviewService>();
+builder.Services.AddScoped<IOrderService, OrderService>();
 
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
