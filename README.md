@@ -123,12 +123,12 @@ docker ps
 
 ### 1️⃣ Payment Simulation
 
-The **Payment API** simulates a real bank transaction:
+The **Payment API** simulates a bank transaction:
 
 * ✅ **Success**: Order Total < $10,000
 * ❌ **Failure**: Order Total ≥ $10,000
 
-A **2-second artificial delay** is added to simulate real-world processing latency.
+A **2-second  delay** is added to simulate processing latency.
 
 ---
 
@@ -166,37 +166,9 @@ Root
 │   ├── YarpGateway             # API Gateway
 ├── docker-compose.yml          # Container orchestration
 └── README.md
-```
 
----
-
-## 🐛 Troubleshooting
-
-### Database Connection Errors
-
-* Ensure SQL Server container is running
-* Verify password consistency between `appsettings.json` and `docker-compose.yml`
-
-### RabbitMQ Connection Refused
-
-* Use `rabbitmq` hostname inside Docker
-* Use `localhost` when running locally
-
-### Product Image Upload Issues
-
-* Ensure image size is under **5MB** (configured limit)
-
-### Product Filtering Not Working
-
-* Ensure query string is passed correctly:
 
 ```
-?category=CategoryName
-```
-
-* Home page listens to URL changes
-
----
 
 ## ✅ Status
 
