@@ -1,15 +1,14 @@
 ﻿using Identity.API.Data;
 using Identity.API.Repositories;
 using Identity.API.Services;
-using Microsoft.AspNetCore.Authentication.JwtBearer; // ✅ Required
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.IdentityModel.Tokens; // ✅ Required
+using Microsoft.IdentityModel.Tokens;
 using Serilog;
-using System.Text; // ✅ Required
+using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
 
 builder.Host.UseSerilog((context, config) =>
 {
@@ -23,9 +22,6 @@ builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddAutoMapper(typeof(Program));
 
-// ==========================================
-// ✅ 1. ADD AUTHENTICATION SERVICES (MISSING)
-// ==========================================
 builder.Services.AddAuthentication(options =>
 {
     options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
@@ -46,7 +42,7 @@ builder.Services.AddAuthentication(options =>
     };
 });
 
-builder.Services.AddAuthorization(); // ✅ Required
+builder.Services.AddAuthorization();
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
@@ -64,10 +60,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-// ==========================================
-// ✅ 2. ENABLE AUTHENTICATION MIDDLEWARE
-// ==========================================
-app.UseAuthentication(); // 🚨 MUST BE BEFORE UseAuthorization
+app.UseAuthentication();
 
 app.UseAuthorization();
 
