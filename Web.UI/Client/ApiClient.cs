@@ -1,11 +1,24 @@
-﻿namespace Web.UI.Client
+﻿using System.Net.Http.Headers;
+
+namespace Web.UI.Client
 {
     public class ApiClient
     {
         private readonly HttpClient _http;
         public ApiClient(HttpClient http) => _http = http;
 
-
+        public void SetAuthToken(string token)
+        {
+            if (!string.IsNullOrWhiteSpace(token))
+            {
+                _http.DefaultRequestHeaders.Authorization =
+                    new AuthenticationHeaderValue("Bearer", token);
+            }
+            else
+            {
+                _http.DefaultRequestHeaders.Authorization = null;
+            }
+        }
         public async Task<T?> GetAsync<T>(string url)
         {
             try
