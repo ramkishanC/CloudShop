@@ -2,6 +2,7 @@
 using Web.UI.Client;
 using Web.UI.Components.Common;
 using Web.UI.DTOs;
+using Web.UI.Enums;
 using Web.UI.Routes;
 using Web.UI.Services;
 
@@ -32,7 +33,7 @@ namespace Web.UI.Components.Pages.Auth
 
                     ApiClient.SetAuthToken(response.Data.Token);
 
-                    if (UserState.Role == "Admin")
+                    if (UserState.Role == UserRole.Admin)
                     {
                         Nav.NavigateTo("/admin/dashboard");
                     }

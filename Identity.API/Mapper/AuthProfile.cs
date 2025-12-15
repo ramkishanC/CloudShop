@@ -12,6 +12,8 @@ namespace Identity.API.Mapper
             CreateMap<User, UserResponseDto>()
                 .ForMember(d => d.FullName, o => o.MapFrom(s => $"{s.FirstName} {s.LastName}"));
             CreateMap<User, UserAdminDto>();
+            CreateMap<User, UserProfileDto>().ReverseMap();
+
         }
     }
 }

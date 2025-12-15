@@ -1,6 +1,9 @@
 ﻿using Identity.API.DTOs;
+using Identity.API.Entities;
 using Identity.API.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
 
 namespace Identity.API.Controllers
 {
@@ -37,6 +40,29 @@ namespace Identity.API.Controllers
         {
             await _service.UpdateUserRoleAsync(id, newRole);
             return NoContent();
+        }
+
+
+        [Authorize]
+        [HttpGet("profile")]
+        public async Task<IActionResult> GetProfile()
+        {
+            var userIdString = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (string.IsNullOrEmpty(userIdString)) return Unauthorized();
+
+            var result = await _service.GetProfileAsync(Guid.Parse(userIdString));
+            return result.Success ? Ok(result) : BadRequest(result);
+        }
+
+        [Authorize]
+        [HttpPut("profile")]
+        public async Task<IActionResult> UpdateProfile([FromBody] UserProfileDto model)
+        {
+            var userIdString = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (string.IsNullOrEmpty(userIdString)) return Unauthorized();
+
+            var result = await _service.UpdateProfileAsync(Guid.Parse(userIdString), model);
+            return result.Success ? Ok(result) : BadRequest(result);
         }
     }
 

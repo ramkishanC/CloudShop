@@ -1,4 +1,6 @@
 ﻿@inherits LayoutComponentBase
+@using Web.UI.Enums
+@using Web.UI.Models
 @using Web.UI.Services
 
 <RadzenComponents />
@@ -14,27 +16,39 @@
                     CloudShop
                 </RadzenText>
 
-                <div class="ms-auto d-flex align-items-center gap-3">
+                <div class="ms-auto">
+                    <RadzenProfileMenu Style="background-color: transparent; border: none;" Click="@OnProfileClick">
+                        <Template>
+                            <div class="d-flex align-items-center gap-2" style="cursor: pointer;">
+                                <RadzenGravatar Email="@UserState.CurrentUser" Style="width: 32px; height: 32px; border-radius: 50%;" />
+                                <RadzenText TextStyle="TextStyle.Body1" Class="m-0 d-none d-md-block" Style="color: white;">
+                                    Hello, @(UserState.CurrentUser.Split('@')[0])
+                                </RadzenText>
+                                <RadzenIcon Icon="arrow_drop_down" Style="color: white;" />
+                            </div>
+                        </Template>
+                        <ChildContent>
+                            <RadzenProfileMenuItem Text="My Profile" Path="/user/profile" Icon="account_circle" />
 
-                    @* Optional: Show User Name on Desktop only *@
-                    <RadzenText TextStyle="TextStyle.Body2" Style="color: white;" Class="d-none d-md-block m-0">
-                        Hello, @(UserState.CurrentUser.Split('@')[0])
-                    </RadzenText>
+                            <RadzenProfileMenuItem Text="Settings" Path="/settings" Icon="settings" />
 
-                    <RadzenButton Text="Logout" Icon="logout" ButtonStyle="ButtonStyle.Danger"
-                                  Variant="Variant.Text" Click="@Logout" />
+                            <hr style="margin: 5px 0; border-color: #eee;" />
+
+                            <RadzenProfileMenuItem Text="Logout" Value="Logout" Icon="logout" />
+                        </ChildContent>
+                    </RadzenProfileMenu>
                 </div>
+
             </div>
         </ChildContent>
     </RadzenHeader>
 
     <RadzenSidebar @bind-Expanded="@sidebarExpanded" Style="width: 250px;">
         <RadzenStack Orientation="Orientation.Vertical" Gap="0">
-
             <RadzenPanelMenu>
                 <RadzenPanelMenuItem Text="Home" Icon="home" Path="/" />
 
-                @if (UserState.Role == "Admin")
+                @if (UserState.Role == UserRole.Admin)
                 {
                     <RadzenPanelMenuItem Text="Admin Dashboard" Icon="dashboard" Path="/admin/dashboard" />
                     <RadzenPanelMenuItem Text="Manage Products" Icon="inventory_2" Path="/admin/products" />
@@ -50,9 +64,7 @@
             </RadzenPanelMenu>
 
             <RadzenText TextStyle="TextStyle.Subtitle2" Class="ps-3 pt-3 text-muted">Categories</RadzenText>
-
             <CategorySidebar />
-
         </RadzenStack>
     </RadzenSidebar>
 

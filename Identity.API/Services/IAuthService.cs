@@ -9,5 +9,7 @@ namespace Identity.API.Services
         Task<ApiResponse<UserResponseDto>> RegisterAsync(RegisterRequestDto request);
         Task<IEnumerable<UserAdminDto>> GetAllUsersAsync();
         Task UpdateUserRoleAsync(Guid id, string newRole);
+        Task<ApiResponse<UserProfileDto>> GetProfileAsync(Guid userId);
+        Task<ApiResponse<bool>> UpdateProfileAsync(Guid userId, UserProfileDto model);
     }
 }

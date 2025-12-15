@@ -9,6 +9,7 @@
         {
             public const string Login = Base + "/auth/login";
             public const string Register = Base + "/auth/register";
+            public const string BaseRoute = Base + "/auth";
         }
         public static class Users
         {

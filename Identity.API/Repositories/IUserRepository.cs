@@ -9,5 +9,6 @@ namespace Identity.API.Repositories
         Task AddAsync(User user);
         Task<IEnumerable<User>> GetAllUsersAsync();
         Task UpdateUserAsync(User user);
+        Task<User?> GetByIdAsync(Guid id);
     }
 }
