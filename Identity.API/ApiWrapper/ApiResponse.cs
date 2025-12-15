@@ -5,6 +5,7 @@
         public bool Success { get; init; }
         public T? Data { get; init; }
         public string? Error { get; init; }
+        public string? Message { get; set; }
 
         public ApiResponse(bool success, T? data = default, string? error = null)
         {

@@ -34,7 +34,7 @@ namespace Ordering.API.Consumers
             };
 
             _context.Orders.Add(order);
-            await _context.SaveChangesAsync();
+            await _context.SaveChangesAsync()
 
             await _publishEndpoint.Publish(new OrderCreatedEvent
             {
