@@ -6,37 +6,58 @@
 <RadzenLayout Style="height: 100vh">
     <RadzenHeader>
         <ChildContent>
-            <div class="d-flex align-items-center gap-3 px-3 w-100">
+            <div class="d-flex align-items-center w-100 px-3">
+                <RadzenSidebarToggle Click="@(() => sidebarExpanded = !sidebarExpanded)" />
 
-                <RadzenText TextStyle="TextStyle.H5" class="m-0" Style="color: white;">CloudShop</RadzenText>
+                <RadzenText TextStyle="TextStyle.H5" Class="m-0 ms-2" Style="color: white; cursor: pointer;"
+                            @onclick="@(() => Nav.NavigateTo("/"))">
+                    CloudShop
+                </RadzenText>
 
-                <RadzenLink Path="/" Text="Home" Style="color: white; margin-left: 20px;" />
+                <div class="ms-auto d-flex align-items-center gap-3">
 
-                @if (UserState.Role == "Admin")
-                {
-                    <RadzenLink Path="/admin/dashboard" Text="Dashboard" Style="color: #ffcc00; margin-left: 20px; font-weight:bold;" />
-                    <RadzenLink Path="/admin/products" Text="Manage Products" Style="color: #ffcc00; margin-left: 20px; font-weight:bold;" />
+                    @* Optional: Show User Name on Desktop only *@
+                    <RadzenText TextStyle="TextStyle.Body2" Style="color: white;" Class="d-none d-md-block m-0">
+                        Hello, @(UserState.CurrentUser.Split('@')[0])
+                    </RadzenText>
 
-                    <RadzenLink Path="/admin/users" Text="Users" Style="color: #ffcc00; margin-left: 20px; font-weight:bold;" />
-                    <RadzenLink Path="/my-orders" Text="My Orders" Style="color: white; margin-left: 20px;" />
-                }
-                else
-                {
-                    <RadzenLink Path="/cart" Text="Cart" Style="color: white; margin-left: 20px;" />
-                    <RadzenLink Path="/orders" Text="My Orders" Style="color: white; margin-left: 20px;" />
-                }
-
-                <RadzenButton Text="Logout" ButtonStyle="ButtonStyle.Danger" Variant="Variant.Text" Click="@Logout" Style="margin-left: auto;" />
+                    <RadzenButton Text="Logout" Icon="logout" ButtonStyle="ButtonStyle.Danger"
+                                  Variant="Variant.Text" Click="@Logout" />
+                </div>
             </div>
         </ChildContent>
     </RadzenHeader>
 
-    <RadzenSidebar @bind-Expanded="@sidebarExpanded">
-        <CategorySidebar />
+    <RadzenSidebar @bind-Expanded="@sidebarExpanded" Style="width: 250px;">
+        <RadzenStack Orientation="Orientation.Vertical" Gap="0">
+
+            <RadzenPanelMenu>
+                <RadzenPanelMenuItem Text="Home" Icon="home" Path="/" />
+
+                @if (UserState.Role == "Admin")
+                {
+                    <RadzenPanelMenuItem Text="Admin Dashboard" Icon="dashboard" Path="/admin/dashboard" />
+                    <RadzenPanelMenuItem Text="Manage Products" Icon="inventory_2" Path="/admin/products" />
+                    <RadzenPanelMenuItem Text="User Management" Icon="people" Path="/admin/users" />
+                    <RadzenPanelMenuItem Text="All Orders" Icon="receipt_long" Path="/admin/orders" />
+                }
+                else
+                {
+                    <RadzenPanelMenuItem Text="My Cart" Icon="shopping_cart" Path="/cart" />
+                    <RadzenPanelMenuItem Text="My Orders" Icon="history" Path="/my-orders" />
+                    <RadzenPanelMenuItem Text="Wishlist" Icon="favorite" Path="/wishlist" />
+                }
+            </RadzenPanelMenu>
+
+            <RadzenText TextStyle="TextStyle.Subtitle2" Class="ps-3 pt-3 text-muted">Categories</RadzenText>
+
+            <CategorySidebar />
+
+        </RadzenStack>
     </RadzenSidebar>
 
-    <RadzenBody Style="padding: 0; margin: 0;">
-        <div class="rz-p-0">
+    <RadzenBody Style="padding: 0;">
+        <div class="rz-p-2 rz-p-md-4">
             @Body
         </div>
     </RadzenBody>
