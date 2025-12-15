@@ -68,5 +68,17 @@ namespace Web.UI.Client
             var res = await _http.PostAsJsonAsync(url, payload);
             return res.IsSuccessStatusCode;
         }
+
+
+        public async Task<T?> PutAsync<T>(string url, object payload)
+        {
+            var response = await _http.PutAsJsonAsync(url, payload);
+
+            if (response.IsSuccessStatusCode)
+            {
+                return await response.Content.ReadFromJsonAsync<T>();
+            }
+            return default;
+        }
     }
 }

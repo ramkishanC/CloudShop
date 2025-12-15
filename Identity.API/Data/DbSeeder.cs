@@ -1,4 +1,5 @@
 ﻿using Identity.API.Entities;
+using Identity.API.Enums;
 using Microsoft.EntityFrameworkCore;
 
 namespace Identity.API.Data
@@ -28,7 +29,7 @@ namespace Identity.API.Data
                         LastName = "User",
                         Email = adminEmail,
                         PasswordHash = "Admin123!",
-                        Role = "Admin"
+                        Role = UserRole.Admin
                     });
                     await context.SaveChangesAsync();
                 }

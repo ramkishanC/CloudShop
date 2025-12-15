@@ -30,5 +30,8 @@ namespace Identity.API.Repositories
             _context.Users.Update(user);
             await _context.SaveChangesAsync();
         }
+
+        public async Task<User?> GetByIdAsync(Guid id) =>
+            await _context.Users.FirstOrDefaultAsync(u => u.Id == id);
     }
 }

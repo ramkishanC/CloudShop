@@ -1,5 +1,6 @@
 ﻿using System.Security.Claims;
 using System.Text.Json;
+using Web.UI.Enums;
 
 namespace Web.UI.Services
 {
@@ -8,16 +9,23 @@ namespace Web.UI.Services
         public static bool IsLoggedIn { get; set; } = false;
         public static string CurrentUser { get; set; } = string.Empty;
         public static string Token { get; set; } = string.Empty;
-        public static string Role { get; set; } = "User";
+        public static UserRole Role { get; set; } = UserRole.User; 
         public static Guid CurrentUserId { get; set; } = Guid.Empty;
-        public static void SetState(string email, string token, string role)
+        public static void SetState(string email, string token, string roleString)
         {
             IsLoggedIn = true;
             CurrentUser = email;
             Token = token;
-            Role = role;
-
             CurrentUserId = GetUserIdFromToken(token);
+
+            if (Enum.TryParse<UserRole>(roleString, true, out var parsedRole))
+            {
+                Role = parsedRole;
+            }
+            else
+            {
+                Role = UserRole.User;
+            }
         }
 
         private static Guid GetUserIdFromToken(string token)
@@ -61,7 +69,7 @@ namespace Web.UI.Services
             IsLoggedIn = false;
             CurrentUser = string.Empty;
             Token = string.Empty;
-            Role = "User";
+            Role = UserRole.User;
             CurrentUserId = Guid.Empty;
         }
     }

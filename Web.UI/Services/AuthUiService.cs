@@ -21,5 +21,19 @@ namespace Web.UI.Services
             var result = await _api.PostAsync<ApiResponse<UserResponseDto>>(ApiRoutes.Auth.Register, model);
             return result ?? new ApiResponse<UserResponseDto>(false, null, "Server Connection Error");
         }
+
+        public async Task<ApiResponse<UserProfileDto>> GetProfile()
+        {
+            var url = $"{ApiRoutes.Auth.BaseRoute}/profile";
+            return await _api.GetAsync<ApiResponse<UserProfileDto>>(url) ?? new ApiResponse<UserProfileDto>(false, null, "Failed to load profile");
+        }
+
+        public async Task<ApiResponse<bool>> UpdateProfile(UserProfileDto model)
+        {
+            var url = $"{ApiRoutes.Auth.BaseRoute}/profile";
+
+            return await _api.PutAsync<ApiResponse<bool>>(url, model)
+                   ?? new ApiResponse<bool>(false, false, "Failed to update");
+        }
     }
 }

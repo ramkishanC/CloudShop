@@ -2,6 +2,7 @@
 using Identity.API.ApiWrapper;
 using Identity.API.DTOs;
 using Identity.API.Entities;
+using Identity.API.Enums;
 using Identity.API.Repositories;
 using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
@@ -67,7 +68,7 @@ namespace Identity.API.Services
             {
                 new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
                 new Claim(ClaimTypes.Name, user.Email),
-                new Claim(ClaimTypes.Role, user.Role)
+                new Claim(ClaimTypes.Role, user.Role.ToString())            
             };
 
             var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_config["Jwt:Key"]!));
@@ -97,9 +98,45 @@ namespace Identity.API.Services
 
             if (user != null)
             {
-                user.Role = newRole;
-                await _repo.UpdateUserAsync(user);
+                if (Enum.TryParse<UserRole>(newRole, true, out var parsedRole))
+                {
+                    user.Role = parsedRole;
+                    await _repo.UpdateUserAsync(user);
+                }
+                else
+                {
+                    Console.WriteLine($"Invalid Role provided: {newRole}");
+                }
             }
+        }
+
+
+        public async Task<ApiResponse<UserProfileDto>> GetProfileAsync(Guid userId)
+        {
+            var user = await _repo.GetByIdAsync(userId);
+            if (user == null) return new ApiResponse<UserProfileDto>(false, null, "User not found");
+
+            var dto = _mapper.Map<UserProfileDto>(user);
+            return new ApiResponse<UserProfileDto>(true, dto);
+        }
+
+        public async Task<ApiResponse<bool>> UpdateProfileAsync(Guid userId, UserProfileDto model)
+        {
+            var user = await _repo.GetByIdAsync(userId);
+            if (user == null) return new ApiResponse<bool>(false, false, "User not found");
+
+            user.FirstName = model.FirstName;
+            user.LastName = model.LastName;
+            user.PhoneNumber = model.PhoneNumber;
+            user.Address = model.Address;
+            user.City = model.City;
+            user.State = model.State;
+            user.ZipCode = model.ZipCode;
+            user.Country = model.Country;
+
+            await _repo.UpdateUserAsync(user);
+
+            return new ApiResponse<bool>(true, true, "Profile updated successfully");
         }
     }
 }

@@ -1,0 +1,82 @@
+﻿@page "/user/profile"
+@using Web.UI.DTOs
+@using Web.UI.Models
+@rendermode InteractiveServer
+
+<RadzenText TextStyle="TextStyle.H3" Class="mb-4">My Profile</RadzenText>
+
+@if (isLoading)
+{
+    <RadzenProgressBar Mode="ProgressBarMode.Indeterminate" />
+}
+else
+{
+    <RadzenTemplateForm TItem="UserProfileDto" Data="@profile" Submit="@(async (UserProfileDto args) => await HandleSubmit())">
+        <RadzenCard Class="rz-p-4 rz-shadow-3" Style="max-width: 800px;">
+            
+            <RadzenText TextStyle="TextStyle.H5" Class="mb-3 text-primary">Personal Details</RadzenText>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.Span">First Name</RadzenText>
+                    <RadzenTextBox @bind-Value="profile.FirstName" Name="FirstName" Class="w-100" />
+                    <RadzenRequiredValidator Component="FirstName" Text="First Name is required" />
+                </div>
+
+                <div class="col-md-6">
+                    <RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.Span">Last Name</RadzenText>
+                    <RadzenTextBox @bind-Value="profile.LastName" Name="LastName" Class="w-100" />
+                    <RadzenRequiredValidator Component="LastName" Text="Last Name is required" />
+                </div>
+
+                <div class="col-md-6">
+                    <RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.Span">Email (Read Only)</RadzenText>
+                    <RadzenTextBox Value="@profile.Email" Disabled="true" Class="w-100 bg-light" />
+                </div>
+
+                <div class="col-md-6">
+                    <RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.Span">Mobile Number</RadzenText>
+                    <RadzenTextBox @bind-Value="profile.PhoneNumber" Name="Phone" Class="w-100" />
+                    @* Optional: Add Regex Validator for Phone here if needed *@
+                </div>
+            </div>
+
+            <RadzenDivider Class="my-4" />
+
+            <RadzenText TextStyle="TextStyle.H5" Class="mb-3 text-primary">Shipping Address</RadzenText>
+
+            <div class="row g-3">
+                <div class="col-12">
+                    <RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.Span">Street Address</RadzenText>
+                    <RadzenTextBox @bind-Value="profile.Address" Name="Address" Class="w-100" />
+                </div>
+
+                <div class="col-md-6">
+                    <RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.Span">City</RadzenText>
+                    <RadzenTextBox @bind-Value="profile.City" Name="City" Class="w-100" />
+                </div>
+
+                <div class="col-md-6">
+                    <RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.Span">State / Province</RadzenText>
+                    <RadzenTextBox @bind-Value="profile.State" Name="State" Class="w-100" />
+                </div>
+
+                <div class="col-md-6">
+                    <RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.Span">Zip / Postal Code</RadzenText>
+                    <RadzenTextBox @bind-Value="profile.ZipCode" Name="ZipCode" Class="w-100" />
+                </div>
+
+                <div class="col-md-6">
+                    <RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.Span">Country</RadzenText>
+                    <RadzenTextBox @bind-Value="profile.Country" Name="Country" Class="w-100" />
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-end mt-4">
+                <RadzenButton ButtonType="ButtonType.Submit" Text="Save Changes" Icon="save" 
+                              ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Medium" IsBusy="@isSaving" />
+            </div>
+
+        </RadzenCard>
+    </RadzenTemplateForm>
+}

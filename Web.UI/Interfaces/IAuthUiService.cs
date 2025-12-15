@@ -7,5 +7,7 @@ namespace Web.UI.Services
     {
         Task<ApiResponse<UserResponseDto>> Login(LoginRequestDto model);
         Task<ApiResponse<UserResponseDto>> Register(RegisterRequestDto model);
+        Task<ApiResponse<UserProfileDto>> GetProfile();
+        Task<ApiResponse<bool>> UpdateProfile(UserProfileDto model);
     }
 }
