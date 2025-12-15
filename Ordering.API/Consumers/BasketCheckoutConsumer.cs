@@ -20,18 +20,41 @@ namespace Ordering.API.Consumers
 
         public async Task Consume(ConsumeContext<BasketCheckoutEvent> context)
         {
-            _logger.LogInformation("Received Checkout Event for: {User}", context.Message.UserName);
+            var msg = context.Message;
+            _logger.LogInformation("Processing Checkout for: {User}", msg.UserName);
 
             var order = new Order
             {
                 Id = Guid.NewGuid(),
-                UserName = context.Message.UserName,
-                TotalPrice = context.Message.TotalPrice,
-                FirstName = context.Message.FirstName,
-                LastName = context.Message.LastName,
-                EmailAddress = context.Message.EmailAddress,
-                Status = "Pending"
+                UserName = msg.UserName,
+                TotalPrice = msg.TotalPrice,
+
+                FirstName = msg.FirstName,
+                LastName = msg.LastName,
+                EmailAddress = msg.EmailAddress,
+                AddressLine = msg.AddressLine,
+                Country = msg.Country,
+                State = msg.State,
+                ZipCode = msg.ZipCode,
+
+                CardName = msg.CardName,
+                CardNumber = msg.CardNumber,
+
+                Status = "Pending",
+                CreatedAt = DateTime.UtcNow
             };
+
+            foreach (var item in msg.Items)
+            {
+                order.OrderItems.Add(new OrderItem
+                {
+                    ProductId = item.ProductId,
+                    ProductName = item.ProductName,
+                    Price = item.Price,
+                    Quantity = item.Quantity,
+                    OrderId = order.Id
+                });
+            }
 
             _context.Orders.Add(order);
             await _context.SaveChangesAsync();

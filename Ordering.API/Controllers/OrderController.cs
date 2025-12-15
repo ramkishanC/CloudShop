@@ -21,7 +21,7 @@ namespace Ordering.API.Controllers
         {
             var orders = await _context.Orders
                                        .Where(o => o.UserName == userName)
-                                       .OrderByDescending(o => o.OrderDate)
+                                       .OrderByDescending(o => o.CreatedAt)
                                        .ToListAsync();
 
             var orderDtos = orders.Select(o => new OrderDto
@@ -29,7 +29,9 @@ namespace Ordering.API.Controllers
                 Id = o.Id,
                 UserName = o.UserName,
                 TotalPrice = o.TotalPrice,
-                OrderDate = o.OrderDate,
+
+                OrderDate = o.CreatedAt,
+
                 FirstName = o.FirstName,
                 LastName = o.LastName,
                 EmailAddress = o.EmailAddress,

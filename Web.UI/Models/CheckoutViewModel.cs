@@ -11,9 +11,16 @@ namespace Web.UI.Models
         [Required, EmailAddress]
         public string EmailAddress { get; set; } = string.Empty;
 
-        // Data used ONLY for UI Mocking (not sent to API)
         [Required]
         public string Address { get; set; } = string.Empty;
+
+        [Required]
+        public string Country { get; set; } = string.Empty;
+        [Required]
+        public string State { get; set; } = string.Empty;
+        [Required]
+        public string ZipCode { get; set; } = string.Empty;
+
         [Required]
         public string CardName { get; set; } = string.Empty;
         [Required, CreditCard]

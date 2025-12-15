@@ -58,7 +58,6 @@ namespace Basket.API.Controllers
         [HttpPost("checkout")]
         public async Task<IActionResult> Checkout([FromBody] BasketCheckoutDto basketCheckoutDto)
         {
-            //1.get existing basket
             var basketString = await _redisCache.GetStringAsync(basketCheckoutDto.UserName);
             if (string.IsNullOrEmpty(basketString))
             {
@@ -67,20 +66,38 @@ namespace Basket.API.Controllers
 
             var basket = JsonSerializer.Deserialize<ShoppingCart>(basketString);
 
-            //2.create event
             var eventMessage = new BasketCheckoutEvent
             {
                 UserName = basketCheckoutDto.UserName,
                 TotalPrice = basket.TotalPrice,
+
                 FirstName = basketCheckoutDto.FirstName,
                 LastName = basketCheckoutDto.LastName,
-                EmailAddress = basketCheckoutDto.EmailAddress
+                EmailAddress = basketCheckoutDto.EmailAddress,
+                AddressLine = basketCheckoutDto.AddressLine,
+                Country = basketCheckoutDto.Country,
+                State = basketCheckoutDto.State,
+                ZipCode = basketCheckoutDto.ZipCode,
+
+                CardName = basketCheckoutDto.CardName,
+                CardNumber = basketCheckoutDto.CardNumber,
+                Expiration = basketCheckoutDto.Expiration,
+                CVV = basketCheckoutDto.CVV
             };
 
-            //3.publish event to RabbitMQ
+            foreach (var item in basket.Items)
+            {
+                eventMessage.Items.Add(new BasketItemMessage
+                {
+                    ProductId = item.ProductId,
+                    ProductName = item.ProductName,
+                    Price = item.Price,
+                    Quantity = item.Quantity
+                });
+            }
+
             await _publishEndpoint.Publish(eventMessage);
 
-            //4.empty the basket
             await _redisCache.RemoveAsync(basketCheckoutDto.UserName);
 
             return Accepted();

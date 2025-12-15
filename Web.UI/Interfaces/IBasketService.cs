@@ -7,8 +7,7 @@ namespace Web.UI.Interfaces
         Task<ShoppingCart> GetBasketAsync(string userName);
         Task<ShoppingCart> UpdateBasketAsync(ShoppingCart basket);
         Task DeleteBasketAsync(string userName);
-        Task CheckoutAsync(BasketCheckoutDto checkoutDto);
-
+        Task<bool> CheckoutAsync(BasketCheckoutDto checkoutDto);
         Task AddProductToBasketAsync(string userName, Guid productId, string productName, decimal price, int quantity = 1);
     }
 }

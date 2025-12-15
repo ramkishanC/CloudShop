@@ -23,7 +23,7 @@ namespace Ordering.API.Controllers
                 TotalOrders = orders.Count,
                 TotalRevenue = orders.Sum(x => x.TotalPrice),
                 // Group by date for the chart
-                SalesData = orders.GroupBy(x => x.OrderDate.Date)
+                SalesData = orders.GroupBy(x => x.CreatedAt.Date)
                                   .Select(g => new DailySalesDto
                                   {
                                       Date = g.Key.ToString("MM-dd"),
@@ -36,7 +36,7 @@ namespace Ordering.API.Controllers
         [HttpGet("orders")]
         public async Task<ActionResult<IEnumerable<Order>>> GetAllOrders()
         {
-            return await _context.Orders.OrderByDescending(o => o.OrderDate).ToListAsync();
+            return await _context.Orders.OrderByDescending(o => o.CreatedAt).ToListAsync();
         }
 
         [HttpPut("orders/{id}/status")]
