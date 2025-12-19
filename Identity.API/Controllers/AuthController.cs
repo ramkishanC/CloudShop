@@ -64,6 +64,32 @@ namespace Identity.API.Controllers
             var result = await _service.UpdateProfileAsync(Guid.Parse(userIdString), model);
             return result.Success ? Ok(result) : BadRequest(result);
         }
+
+        [Authorize]
+        [HttpPost("change-password")]
+        public async Task<IActionResult> ChangePassword([FromBody] ChangePasswordDto model)
+        {
+            var userIdString = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (string.IsNullOrEmpty(userIdString)) return Unauthorized();
+
+            var result = await _service.ChangePasswordAsync(Guid.Parse(userIdString), model);
+
+            return result.Success ? Ok(result) : BadRequest(result);
+        }
+
+        [HttpPost("forgot-password")]
+        public async Task<IActionResult> ForgotPassword([FromBody] ForgotPasswordDto dto)
+        {
+            var result = await _service.ForgotPasswordAsync(dto.Email);
+            return Ok(result);
+        }
+
+        [HttpPost("reset-password")]
+        public async Task<IActionResult> ResetPassword([FromBody] ResetPasswordDto dto)
+        {
+            var result = await _service.ResetPasswordAsync(dto);
+            return result.Success ? Ok(result) : BadRequest(result);
+        }
     }
 
 }

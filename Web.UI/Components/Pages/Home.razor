@@ -1,17 +1,39 @@
 ﻿@page "/"
 @using Web.UI.Models
+@using Web.UI.Services
+@using Web.UI.Routes
+@using Web.UI.Client
 @rendermode InteractiveServer
 
-<RadzenText TextStyle="TextStyle.H3" TagName="TagName.H1" Class="my-4 font-weight-bold" Style="color: var(--cloud-text-main);">
-    @if (!string.IsNullOrEmpty(CategoryFilter))
-    {
-        <span>@CategoryFilter Products</span>
-    }
-    else
-    {
-        <span>CloudShop Products</span>
-    }
-</RadzenText>
+<div class="cloud-hero mb-4 p-5" style="background: linear-gradient(135deg, var(--cloud-primary) 0%, #312e81 100%); border-radius: 24px; color: white;">
+    <RadzenText TextStyle="TextStyle.DisplayH4" Class="font-weight-bold">Welcome to CloudShop</RadzenText>
+    <RadzenText TextStyle="TextStyle.Subtitle1">Your one-stop shop for everything tech.</RadzenText>
+</div>
+
+<div class="mb-4">
+    <RadzenText TextStyle="TextStyle.Overline" Class="text-muted mb-2">Browse by Category</RadzenText>
+
+    <div class="d-flex gap-2 flex-wrap">
+        <RadzenButton Text="All"
+                      Variant="@(string.IsNullOrEmpty(CategoryFilter) ? Variant.Filled : Variant.Outlined)"
+                      ButtonStyle="ButtonStyle.Primary"
+                      Click="@(() => SelectCategory(null))"
+                      Class="rounded-pill px-4" />
+
+        @if (categories != null)
+        {
+            @foreach (var cat in categories)
+            {
+                <RadzenButton Text="@cat"
+                              Variant="@(CategoryFilter == cat ? Variant.Filled : Variant.Outlined)"
+                              ButtonStyle="ButtonStyle.Base"
+                              Click="@(() => SelectCategory(cat))"
+                              Class="rounded-pill px-4"
+                              Style="@(CategoryFilter == cat ? "background-color: var(--cloud-secondary); border-color: var(--cloud-secondary); color: white;" : "border-color: #e5e7eb; color: var(--cloud-text-main);")" />
+            }
+        }
+    </div>
+</div>
 
 @if (products == null)
 {
@@ -22,9 +44,8 @@
                 <RadzenCard Class="m-2 p-0" Style="border-radius: 16px; overflow: hidden; height: 350px;">
                     <div style="height: 200px; background-color: #e5e7eb; width: 100%; animation: pulse 1.5s infinite;"></div>
                     <div class="p-3">
-                        <div style="height: 20px; width: 80%; background-color: #e5e7eb; margin-bottom: 10px; border-radius: 4px; animation: pulse 1.5s infinite;"></div>
-                        <div style="height: 15px; width: 60%; background-color: #e5e7eb; margin-bottom: 20px; border-radius: 4px; animation: pulse 1.5s infinite;"></div>
-                        <div style="height: 40px; width: 100%; background-color: #e5e7eb; border-radius: 4px; animation: pulse 1.5s infinite;"></div>
+                        <div style="height: 20px; width: 80%; background-color: #e5e7eb; margin-bottom: 10px;"></div>
+                        <div style="height: 40px; width: 100%; background-color: #e5e7eb;"></div>
                     </div>
                 </RadzenCard>
             </div>
@@ -33,23 +54,19 @@
 }
 else if (!products.Any())
 {
-    <RadzenAlert Severity="AlertSeverity.Warning" Variant="Variant.Flat">
-        No products found @if (!string.IsNullOrEmpty(CategoryFilter))
-        {
-            <span>for the category **@CategoryFilter**</span>
-        }
+    <RadzenAlert Severity="AlertSeverity.Info" Variant="Variant.Flat" Class="mt-4">
+        No products found in <strong>@(CategoryFilter ?? "this category")</strong>.
     </RadzenAlert>
-    <RadzenButton Text="View All Products" Click="@(() => Nav.NavigateTo("/"))" ButtonStyle="ButtonStyle.Secondary" Class="mt-3" />
+    <RadzenButton Text="Clear Filters" Click="@(() => SelectCategory(null))" ButtonStyle="ButtonStyle.Light" Class="mt-2" />
 }
 else
 {
-    <RadzenDataList WrapItems="true" AllowPaging="true" Data="@products" TItem="Product" PageSize="8">
+    <RadzenDataList WrapItems="true" AllowPaging="true" Data="@products" TItem="Product" PageSize="12">
         <Template Context="product">
             <RadzenCard Class="cloud-tile interactive m-3 p-0" Style="width: 100%; max-width: 280px;"
                         @onclick="@(() => Nav.NavigateTo($"/product/{product.Id}"))">
 
                 <div style="height: 220px; width: 100%; position: relative; background-color: #f9fafb; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid #f3f4f6;">
-
                     <RadzenButton Icon="@(IsWishlisted(product.Id) ? "favorite" : "favorite_border")"
                                   ButtonStyle="@(IsWishlisted(product.Id) ? ButtonStyle.Danger : ButtonStyle.Light)"
                                   Size="ButtonSize.Small"
@@ -66,22 +83,10 @@ else
                 </div>
 
                 <div class="p-3 d-flex flex-column gap-2">
-                    <RadzenText TextStyle="TextStyle.Subtitle1" Class="m-0 text-truncate" Style="font-weight: 700; color: var(--cloud-text-main);" Title="@product.Name">
-                        @product.Name
-                    </RadzenText>
-
-                    <div class="d-flex align-items-center gap-1">
-                        <RadzenIcon Icon="star" Style="color: var(--cloud-accent); font-size: 1rem;" />
-                        <RadzenText TextStyle="TextStyle.Caption" Class="m-0 text-muted">4.8 (120 reviews)</RadzenText>
-                    </div>
-
-                    <RadzenButton Text="Add to Cart" Icon="add_shopping_cart"
-                                  ButtonStyle="ButtonStyle.Primary"
-                                  Class="w-100 mt-2 bg-cloud-primary"
-                                  Click="@(args => AddToCart(product))"
-                                  @onclick:stopPropagation="true" />
+                    <RadzenText TextStyle="TextStyle.Subtitle1" Class="m-0 text-truncate" Style="font-weight: 700;">@product.Name</RadzenText>
+                    <RadzenButton Text="Add to Cart" Icon="add_shopping_cart" ButtonStyle="ButtonStyle.Primary" Class="w-100 mt-2 bg-cloud-primary"
+                                  Click="@(args => AddToCart(product))" @onclick:stopPropagation="true" />
                 </div>
-
             </RadzenCard>
         </Template>
     </RadzenDataList>

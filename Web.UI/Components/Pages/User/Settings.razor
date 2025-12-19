@@ -1,0 +1,79 @@
+﻿@page "/settings"
+@using Web.UI.DTOs
+@using Web.UI.Models
+@using Web.UI.Components.Pages.User
+@attribute [Microsoft.AspNetCore.Authorization.Authorize]
+@rendermode InteractiveServer
+
+<RadzenText TextStyle="TextStyle.H3" Class="mb-4 font-weight-bold" Style="color: var(--cloud-text-main);">Account Settings</RadzenText>
+
+<RadzenRow Gap="2rem">
+    <RadzenColumn Size="12" SizeMD="7">
+        <RadzenCard Class="cloud-tile p-4">
+            <div class="d-flex align-items-center mb-4">
+                <div class="d-flex align-items-center justify-content-center me-3"
+                     style="width: 48px; height: 48px; background-color: #e0e7ff; border-radius: 12px;">
+                    <RadzenIcon Icon="lock" Style="color: var(--cloud-primary); font-size: 1.5rem;" />
+                </div>
+                <div>
+                    <RadzenText TextStyle="TextStyle.H6" Class="m-0 font-weight-bold">Security</RadzenText>
+                    <RadzenText TextStyle="TextStyle.Body2" Class="m-0 text-muted">Manage your password.</RadzenText>
+                </div>
+            </div>
+
+            <RadzenTemplateForm TItem="ChangePasswordModel" Data="@passwordModel" Submit="@HandlePasswordChange">
+                <RadzenStack Gap="1rem">
+                    <div>
+                        <RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.Span">Current Password</RadzenText>
+                        <RadzenPassword @bind-Value="passwordModel.CurrentPassword" Class="w-100" Name="CurrentPassword" />
+                        <RadzenRequiredValidator Component="CurrentPassword" Text="Required" />
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.Span">New Password</RadzenText>
+                            <RadzenPassword @bind-Value="passwordModel.NewPassword" Class="w-100" Name="NewPassword" />
+                            <RadzenRequiredValidator Component="NewPassword" Text="Required" />
+                        </div>
+                        <div class="col-md-6">
+                            <RadzenText TextStyle="TextStyle.Subtitle2" TagName="TagName.Span">Confirm New Password</RadzenText>
+                            <RadzenPassword @bind-Value="passwordModel.ConfirmPassword" Class="w-100" Name="ConfirmPassword" />
+                            <RadzenCompareValidator Component="ConfirmPassword" Value="@passwordModel.NewPassword" Text="Passwords must match" Operator="CompareOperator.Equal" />
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end mt-2">
+                        <RadzenButton ButtonType="ButtonType.Submit" Text="Update Password"
+                                      ButtonStyle="ButtonStyle.Primary" IsBusy="@isBusy"
+                                      Class="bg-cloud-primary" />
+                    </div>
+                </RadzenStack>
+            </RadzenTemplateForm>
+        </RadzenCard>
+    </RadzenColumn>
+
+    <RadzenColumn Size="12" SizeMD="5">
+        <RadzenCard Class="cloud-tile p-4 mb-4">
+            <div class="d-flex align-items-center mb-4">
+                <div class="d-flex align-items-center justify-content-center me-3"
+                     style="width: 48px; height: 48px; background-color: #d1fae5; border-radius: 12px;">
+                    <RadzenIcon Icon="notifications" Style="color: var(--cloud-secondary); font-size: 1.5rem;" />
+                </div>
+                <div>
+                    <RadzenText TextStyle="TextStyle.H6" Class="m-0 font-weight-bold">Notifications</RadzenText>
+                    <RadzenText TextStyle="TextStyle.Body2" Class="m-0 text-muted">Email preferences.</RadzenText>
+                </div>
+            </div>
+
+            <RadzenStack Gap="1.5rem">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <RadzenText TextStyle="TextStyle.Subtitle2" Class="m-0">Order Updates</RadzenText>
+                        <RadzenText TextStyle="TextStyle.Caption" Class="text-muted m-0">Get emails about order status.</RadzenText>
+                    </div>
+                    <RadzenSwitch @bind-Value="notificationsOrder" />
+                </div>
+            </RadzenStack>
+        </RadzenCard>
+    </RadzenColumn>
+</RadzenRow>

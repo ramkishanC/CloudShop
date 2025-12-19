@@ -35,5 +35,29 @@ namespace Web.UI.Services
             return await _api.PutAsync<ApiResponse<bool>>(url, model)
                    ?? new ApiResponse<bool>(false, false, "Failed to update");
         }
+
+        public async Task<ApiResponse<bool>> ForgotPassword(string email)
+        {
+            var result = await _api.PostAsync<ApiResponse<bool>>(
+                $"{ApiRoutes.Auth.BaseRoute}/forgot-password", new { Email = email });
+
+            return result ?? new ApiResponse<bool>(false, false, "Connection failed");
+        }
+
+        public async Task<ApiResponse<bool>> ChangePassword(ChangePasswordRequestDto model)
+        {
+            var result = await _api.PostAsync<ApiResponse<bool>>(
+                $"{ApiRoutes.Auth.BaseRoute}/change-password", model);
+
+            return result ?? new ApiResponse<bool>(false, false, "Connection failed");
+        }
+
+        public async Task<ApiResponse<bool>> ResetPassword(ResetPasswordRequestDto model)
+        {
+            var result = await _api.PostAsync<ApiResponse<bool>>(
+                $"{ApiRoutes.Auth.BaseRoute}/reset-password", model);
+
+            return result ?? new ApiResponse<bool>(false, false, "Connection failed");
+        }
     }
 }

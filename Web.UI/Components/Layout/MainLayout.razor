@@ -11,8 +11,7 @@
         <ChildContent>
             <div class="d-flex align-items-center w-100 px-3 h-100">
                 <RadzenSidebarToggle Click="@(() => sidebarExpanded = !sidebarExpanded)" Style="color: white;" />
-
-                <RadzenText TextStyle="TextStyle.H5" Class="m-0 ms-2" Style="color: white; font-weight: 700; letter-spacing: 0.5px; cursor: pointer;"
+                <RadzenText TextStyle="TextStyle.H5" Class="m-0 ms-2" Style="color: white; font-weight: 700; cursor: pointer;"
                             @onclick="@(() => Nav.NavigateTo("/"))">
                     CloudShop
                 </RadzenText>
@@ -42,7 +41,6 @@
 
     <RadzenSidebar @bind-Expanded="@sidebarExpanded" Class="cloud-sidebar" Style="width: 260px; z-index: 100;">
         <RadzenStack Orientation="Orientation.Vertical" Gap="0" Class="h-100">
-
             <RadzenPanelMenu Style="background: transparent;">
                 <RadzenPanelMenuItem Text="Home" Icon="home" Path="/" />
 
@@ -52,7 +50,7 @@
                     <RadzenPanelMenuItem Text="Dashboard" Icon="dashboard" Path="/admin/dashboard" />
                     <RadzenPanelMenuItem Text="Products" Icon="inventory_2" Path="/admin/products" />
                     <RadzenPanelMenuItem Text="Users" Icon="people" Path="/admin/users" />
-                    <RadzenPanelMenuItem Text="Orders" Icon="receipt_long" Path="/admin/orders" />
+                    <RadzenPanelMenuItem Text="All Orders" Icon="receipt_long" Path="/admin/orders" />
                 }
                 else
                 {
@@ -62,19 +60,19 @@
                     <RadzenPanelMenuItem Text="Wishlist" Icon="favorite" Path="/wishlist" />
                 }
             </RadzenPanelMenu>
-
-            <div class="mt-auto p-3">
-                <RadzenCard Class="cloud-tile" Style="background: #e0e7ff; color: var(--cloud-primary); padding: 1rem;">
-                    <RadzenText TextStyle="TextStyle.Caption" Class="m-0"><strong>Pro Tip:</strong><br />Check out the new summer collection!</RadzenText>
-                </RadzenCard>
-            </div>
-
         </RadzenStack>
     </RadzenSidebar>
 
-    <RadzenBody Style="padding: 0;">
-        <div class="rz-p-2 rz-p-md-4" style="max-width: 1600px; margin: 0 auto;">
+    <RadzenBody Class="cloud-layout-body">
+
+        <div class="cloud-content-wrapper rz-p-3 rz-p-md-4">
             @Body
         </div>
+
+        <RadzenFooter Class="cloud-footer">
+            <Footer />
+        </RadzenFooter>
+
     </RadzenBody>
+
 </RadzenLayout>
