@@ -138,5 +138,56 @@ namespace Identity.API.Services
 
             return new ApiResponse<bool>(true, true, "Profile updated successfully");
         }
+
+        public async Task<ApiResponse<bool>> ChangePasswordAsync(Guid userId, ChangePasswordDto model)
+        {
+            var user = await _repo.GetByIdAsync(userId);
+            if (user == null)
+                return new ApiResponse<bool>(false, false, "User not found.");
+
+            if (user.PasswordHash != model.CurrentPassword)
+            {
+                return new ApiResponse<bool>(false, false, "Incorrect current password.");
+            }
+
+            user.PasswordHash = model.NewPassword;
+            await _repo.UpdateUserAsync(user);
+
+            return new ApiResponse<bool>(true, true, "Password changed successfully.");
+        }
+
+        //needs to implmement ForgotPasswordAsync and ResetPasswordAsync methods
+        public async Task<ApiResponse<bool>> ForgotPasswordAsync(string email)
+        {
+            var user = await _repo.GetByEmailAsync(email);
+
+            // dont nereveal if user exists
+            if (user == null)
+                return new ApiResponse<bool>(true, true, "OTP sent if account exists.");
+
+            //  HARDCODED OTP 
+            string otp = "123456";
+
+            // For now
+            Console.WriteLine($"[AUTH SERVICE] Generated OTP for {email}: {otp}");
+
+            return new ApiResponse<bool>(true, true, "OTP sent successfully.");
+        }
+
+        public async Task<ApiResponse<bool>> ResetPasswordAsync(ResetPasswordDto model)
+        {
+            var user = await _repo.GetByEmailAsync(model.Email);
+            if (user == null) return new ApiResponse<bool>(false, false, "Invalid request.");
+
+            if (model.Otp != "123456")
+            {
+                return new ApiResponse<bool>(false, false, "Invalid or expired OTP.");
+            }
+
+            user.PasswordHash = model.NewPassword;
+            await _repo.UpdateUserAsync(user);
+
+            return new ApiResponse<bool>(true, true, "Password reset successfully.");
+        }
     }
 }

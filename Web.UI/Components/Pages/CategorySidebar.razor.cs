@@ -2,7 +2,7 @@
 using Web.UI.Client;
 using Web.UI.Routes;
 
-namespace Web.UI.Components.Layout
+namespace Web.UI.Components.Pages
 {
     public partial class CategorySidebar : ComponentBase
     {

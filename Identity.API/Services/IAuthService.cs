@@ -11,5 +11,10 @@ namespace Identity.API.Services
         Task UpdateUserRoleAsync(Guid id, string newRole);
         Task<ApiResponse<UserProfileDto>> GetProfileAsync(Guid userId);
         Task<ApiResponse<bool>> UpdateProfileAsync(Guid userId, UserProfileDto model);
+        Task<ApiResponse<bool>> ChangePasswordAsync(Guid userId, ChangePasswordDto model);
+
+        Task<ApiResponse<bool>> ForgotPasswordAsync(string email);
+        Task<ApiResponse<bool>> ResetPasswordAsync(ResetPasswordDto model);
+
     }
 }

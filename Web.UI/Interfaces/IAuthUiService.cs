@@ -9,5 +9,10 @@ namespace Web.UI.Services
         Task<ApiResponse<UserResponseDto>> Register(RegisterRequestDto model);
         Task<ApiResponse<UserProfileDto>> GetProfile();
         Task<ApiResponse<bool>> UpdateProfile(UserProfileDto model);
+
+        Task<ApiResponse<bool>> ForgotPassword(string email);
+        Task<ApiResponse<bool>> ChangePassword(ChangePasswordRequestDto model);
+        Task<ApiResponse<bool>> ResetPassword(ResetPasswordRequestDto model);
+
     }
 }
