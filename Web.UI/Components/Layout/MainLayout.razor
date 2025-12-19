@@ -5,13 +5,14 @@
 
 <RadzenComponents />
 
-<RadzenLayout Style="height: 100vh">
-    <RadzenHeader>
-        <ChildContent>
-            <div class="d-flex align-items-center w-100 px-3">
-                <RadzenSidebarToggle Click="@(() => sidebarExpanded = !sidebarExpanded)" />
+<RadzenLayout Style="height: 100vh; background-color: var(--cloud-bg);">
 
-                <RadzenText TextStyle="TextStyle.H5" Class="m-0 ms-2" Style="color: white; cursor: pointer;"
+    <RadzenHeader Class="cloud-header" Style="height: 60px;">
+        <ChildContent>
+            <div class="d-flex align-items-center w-100 px-3 h-100">
+                <RadzenSidebarToggle Click="@(() => sidebarExpanded = !sidebarExpanded)" Style="color: white;" />
+
+                <RadzenText TextStyle="TextStyle.H5" Class="m-0 ms-2" Style="color: white; font-weight: 700; letter-spacing: 0.5px; cursor: pointer;"
                             @onclick="@(() => Nav.NavigateTo("/"))">
                     CloudShop
                 </RadzenText>
@@ -20,56 +21,59 @@
                     <RadzenProfileMenu Style="background-color: transparent; border: none;" Click="@OnProfileClick">
                         <Template>
                             <div class="d-flex align-items-center gap-2" style="cursor: pointer;">
-                                <RadzenGravatar Email="@UserState.CurrentUser" Style="width: 32px; height: 32px; border-radius: 50%;" />
-                                <RadzenText TextStyle="TextStyle.Body1" Class="m-0 d-none d-md-block" Style="color: white;">
-                                    Hello, @(UserState.CurrentUser.Split('@')[0])
+                                <RadzenGravatar Email="@UserState.CurrentUser" Style="width: 32px; height: 32px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.5);" />
+                                <RadzenText TextStyle="TextStyle.Body1" Class="m-0 d-none d-md-block" Style="color: white; font-weight: 500;">
+                                    @(UserState.CurrentUser.Split('@')[0])
                                 </RadzenText>
                                 <RadzenIcon Icon="arrow_drop_down" Style="color: white;" />
                             </div>
                         </Template>
                         <ChildContent>
                             <RadzenProfileMenuItem Text="My Profile" Path="/user/profile" Icon="account_circle" />
-
                             <RadzenProfileMenuItem Text="Settings" Path="/settings" Icon="settings" />
-
                             <hr style="margin: 5px 0; border-color: #eee;" />
-
                             <RadzenProfileMenuItem Text="Logout" Value="Logout" Icon="logout" />
                         </ChildContent>
                     </RadzenProfileMenu>
                 </div>
-
             </div>
         </ChildContent>
     </RadzenHeader>
 
-    <RadzenSidebar @bind-Expanded="@sidebarExpanded" Style="width: 250px;">
-        <RadzenStack Orientation="Orientation.Vertical" Gap="0">
-            <RadzenPanelMenu>
+    <RadzenSidebar @bind-Expanded="@sidebarExpanded" Class="cloud-sidebar" Style="width: 260px; z-index: 100;">
+        <RadzenStack Orientation="Orientation.Vertical" Gap="0" Class="h-100">
+
+            <RadzenPanelMenu Style="background: transparent;">
                 <RadzenPanelMenuItem Text="Home" Icon="home" Path="/" />
 
                 @if (UserState.Role == UserRole.Admin)
                 {
-                    <RadzenPanelMenuItem Text="Admin Dashboard" Icon="dashboard" Path="/admin/dashboard" />
-                    <RadzenPanelMenuItem Text="Manage Products" Icon="inventory_2" Path="/admin/products" />
-                    <RadzenPanelMenuItem Text="User Management" Icon="people" Path="/admin/users" />
-                    <RadzenPanelMenuItem Text="All Orders" Icon="receipt_long" Path="/admin/orders" />
+                    <RadzenText TextStyle="TextStyle.Subtitle2" Class="ps-3 pt-4 pb-2 text-cloud-primary font-weight-bold">ADMINISTRATION</RadzenText>
+                    <RadzenPanelMenuItem Text="Dashboard" Icon="dashboard" Path="/admin/dashboard" />
+                    <RadzenPanelMenuItem Text="Products" Icon="inventory_2" Path="/admin/products" />
+                    <RadzenPanelMenuItem Text="Users" Icon="people" Path="/admin/users" />
+                    <RadzenPanelMenuItem Text="Orders" Icon="receipt_long" Path="/admin/orders" />
                 }
                 else
                 {
+                    <RadzenText TextStyle="TextStyle.Subtitle2" Class="ps-3 pt-4 pb-2 text-cloud-primary font-weight-bold">MY SHOP</RadzenText>
                     <RadzenPanelMenuItem Text="My Cart" Icon="shopping_cart" Path="/cart" />
                     <RadzenPanelMenuItem Text="My Orders" Icon="history" Path="/my-orders" />
                     <RadzenPanelMenuItem Text="Wishlist" Icon="favorite" Path="/wishlist" />
                 }
             </RadzenPanelMenu>
 
-            <RadzenText TextStyle="TextStyle.Subtitle2" Class="ps-3 pt-3 text-muted">Categories</RadzenText>
-            <CategorySidebar />
+            <div class="mt-auto p-3">
+                <RadzenCard Class="cloud-tile" Style="background: #e0e7ff; color: var(--cloud-primary); padding: 1rem;">
+                    <RadzenText TextStyle="TextStyle.Caption" Class="m-0"><strong>Pro Tip:</strong><br />Check out the new summer collection!</RadzenText>
+                </RadzenCard>
+            </div>
+
         </RadzenStack>
     </RadzenSidebar>
 
     <RadzenBody Style="padding: 0;">
-        <div class="rz-p-2 rz-p-md-4">
+        <div class="rz-p-2 rz-p-md-4" style="max-width: 1600px; margin: 0 auto;">
             @Body
         </div>
     </RadzenBody>

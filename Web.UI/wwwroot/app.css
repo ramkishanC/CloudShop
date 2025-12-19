@@ -49,3 +49,87 @@ h1:focus {
 .darker-border-checkbox.form-check-input {
     border-color: #929292;
 }
+/* =========================================
+   1. GLOBAL THEME VARIABLES
+   ========================================= */
+:root {
+    --cloud-primary: #4F46E5; /* Indigo */
+    --cloud-secondary: #10B981; /* Emerald */
+    --cloud-accent: #F59E0B; /* Amber */
+    --cloud-bg: #F3F4F6; /* Light Grey Background */
+    --cloud-surface: #ffffff; /* Pure White */
+    --cloud-text-main: #1F2937; /* Dark Grey */
+    --cloud-text-muted: #6B7280; /* Muted Grey */
+
+    --tile-radius: 16px;
+    --tile-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --tile-shadow-hover: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+body {
+    background-color: var(--cloud-bg);
+    color: var(--cloud-text-main);
+    font-family: 'Inter', sans-serif;
+}
+
+/* =========================================
+   2. CUSTOM TILE COMPONENT
+   ========================================= */
+.cloud-tile {
+    background: var(--cloud-surface);
+    border-radius: var(--tile-radius);
+    box-shadow: var(--tile-shadow);
+    border: 1px solid rgba(255, 255, 255, 0.5); /* Subtle border */
+    transition: all 0.3s ease-in-out;
+    overflow: hidden; /* Keeps images inside radius */
+    padding: 1.5rem;
+    height: 100%; /* Ensure full height in grids */
+    position: relative;
+}
+
+    /* Hover Effect: Lift up + Stronger Shadow */
+    .cloud-tile:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--tile-shadow-hover);
+    }
+
+    /* Interactive Tiles (Clickable) */
+    .cloud-tile.interactive {
+        cursor: pointer;
+    }
+
+/* =========================================
+   3. UTILITY CLASSES
+   ========================================= */
+.text-cloud-primary {
+    color: var(--cloud-primary) !important;
+}
+
+.bg-cloud-primary {
+    background-color: var(--cloud-primary) !important;
+}
+
+/* Gradient Header for Main Layout */
+.cloud-header {
+    background: linear-gradient(135deg, var(--cloud-primary) 0%, #4338ca 100%);
+    box-shadow: 0 4px 20px rgba(79, 70, 229, 0.2);
+}
+
+/* Sidebar Styling */
+.cloud-sidebar {
+    background-color: var(--cloud-surface);
+    border-right: 1px solid #e5e7eb;
+}
+@keyframes pulse {
+    0% {
+        opacity: 0.6;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0.6;
+    }
+}

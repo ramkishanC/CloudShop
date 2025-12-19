@@ -5,16 +5,22 @@
     <RadzenPanelMenuItem Text="All Products" Path="/" Icon="inventory_2" />
 
     <RadzenPanelMenuItem Text="Categories" Icon="category" Expanded="true">
-        @if (categories == null)
+@if (categories == null)
+{
+    <div class="p-3">
+        <RadzenProgressBarMode Value="100" Mode="ProgressBarMode.Indeterminate" Style="height: 2px;" />
+    </div>
+}
+else
+{
+    <RadzenPanelMenu Multiple="false" Style="background: transparent; border: none;">
+        <RadzenPanelMenuItem Text="All Products" Path="/" Icon="apps" />
+        
+        @foreach (var cat in categories)
         {
-            <RadzenPanelMenuItem Text="Loading..." />
+            <RadzenPanelMenuItem Text="@cat" Path="@($"/?category={cat}")" Icon="label_important" />
         }
-        else
-        {
-            @foreach (var cat in categories)
-            {
-                <RadzenPanelMenuItem Text="@cat" Path="@($"/?category={cat}")" Icon="label" />
-            }
-        }
+    </RadzenPanelMenu>
+}
     </RadzenPanelMenuItem>
 </RadzenPanelMenu>

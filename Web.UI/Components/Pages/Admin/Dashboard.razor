@@ -5,7 +5,7 @@
 @using Web.UI.Components.Common
 @rendermode InteractiveServer
 
-<RadzenText TextStyle="TextStyle.H3" Class="mb-4">Admin Dashboard</RadzenText>
+<RadzenText TextStyle="TextStyle.H3" Class="mb-4 font-weight-bold" Style="color: var(--cloud-text-main);">Admin Dashboard</RadzenText>
 
 @if (stats == null)
 {
@@ -13,32 +13,55 @@
 }
 else
 {
-    <!-- KPI Cards -->
-    <RadzenRow Class="mb-4">
-        <RadzenColumn Size="6">
-            <RadzenCard>
-                <RadzenText TextStyle="TextStyle.H6">Total Revenue</RadzenText>
-                <RadzenText TextStyle="TextStyle.H3" Style="color: green">@stats.TotalRevenue.ToString("C")</RadzenText>
-            </RadzenCard>
+    <RadzenRow Class="mb-4" Gap="1.5rem">
+
+        <RadzenColumn Size="12" SizeMD="6" SizeLG="4">
+            <div class="cloud-tile d-flex align-items-center justify-content-between p-4">
+                <div>
+                    <RadzenText TextStyle="TextStyle.Overline" Class="mb-1" Style="color: var(--cloud-text-muted); letter-spacing: 1px;">TOTAL REVENUE</RadzenText>
+                    <RadzenText TextStyle="TextStyle.H3" Class="m-0 font-weight-bold" Style="color: var(--cloud-secondary);">
+                        @stats.TotalRevenue.ToString("C0")
+                    </RadzenText>
+                </div>
+                <div class="d-flex align-items-center justify-content-center rz-shadow-2"
+                     style="width: 60px; height: 60px; background: #d1fae5; border-radius: 16px;">
+                    <RadzenIcon Icon="payments" Style="color: var(--cloud-secondary); font-size: 2rem;" />
+                </div>
+            </div>
         </RadzenColumn>
-        <RadzenColumn Size="6">
-            <RadzenCard>
-                <RadzenText TextStyle="TextStyle.H6">Total Orders</RadzenText>
-                <RadzenText TextStyle="TextStyle.H3">@stats.TotalOrders</RadzenText>
-            </RadzenCard>
+
+        <RadzenColumn Size="12" SizeMD="6" SizeLG="4">
+            <div class="cloud-tile d-flex align-items-center justify-content-between p-4">
+                <div>
+                    <RadzenText TextStyle="TextStyle.Overline" Class="mb-1" Style="color: var(--cloud-text-muted); letter-spacing: 1px;">TOTAL ORDERS</RadzenText>
+                    <RadzenText TextStyle="TextStyle.H3" Class="m-0 font-weight-bold" Style="color: var(--cloud-primary);">
+                        @stats.TotalOrders
+                    </RadzenText>
+                </div>
+                <div class="d-flex align-items-center justify-content-center rz-shadow-2"
+                     style="width: 60px; height: 60px; background: #e0e7ff; border-radius: 16px;">
+                    <RadzenIcon Icon="shopping_bag" Style="color: var(--cloud-primary); font-size: 2rem;" />
+                </div>
+            </div>
         </RadzenColumn>
+
     </RadzenRow>
 
-    <!-- Sales Chart -->
-    <RadzenCard>
-        <RadzenText TextStyle="TextStyle.H5" Class="mb-3">Sales Last 7 Days</RadzenText>
+    <RadzenCard Class="cloud-tile p-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <RadzenText TextStyle="TextStyle.H5" Class="m-0 font-weight-bold">Sales Performance</RadzenText>
+            <RadzenBadge BadgeStyle="BadgeStyle.Info" Text="Last 7 Days" />
+        </div>
+
         <RadzenChart>
-            <RadzenColumnSeries Data="@stats.SalesData" CategoryProperty="Date" ValueProperty="Revenue" Title="Revenue" Fill="#4a90e2" />
+            <RadzenColumnSeries Data="@stats.SalesData" CategoryProperty="Date" ValueProperty="Revenue"
+                                Title="Revenue" Fill="var(--cloud-primary)" />
             <RadzenValueAxis>
-                <RadzenGridLines Visible="true" />
+                <RadzenGridLines Visible="true" Stroke="#e5e7eb" />
                 <RadzenAxisTitle Text="Revenue ($)" />
             </RadzenValueAxis>
             <RadzenCategoryAxis Padding="20" />
+            <RadzenLegend Visible="false" />
         </RadzenChart>
     </RadzenCard>
 }

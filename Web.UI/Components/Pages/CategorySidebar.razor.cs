@@ -6,6 +6,8 @@ namespace Web.UI.Components.Layout
 {
     public partial class CategorySidebar : ComponentBase
     {
+        [Inject] ApiClient ApiClient { get; set; } = default!;
+
         [Inject]
         protected ApiClient Api { get; set; } = default!;
 
@@ -13,11 +15,14 @@ namespace Web.UI.Components.Layout
 
         protected override async Task OnInitializedAsync()
         {
-            categories = await Api.GetAsync<List<string>>(ApiRoutes.Products.GetCategories);
-
-            if (categories == null)
+            try
             {
-                categories = new List<string>();
+                var response = await ApiClient.GetAsync<List<string>>(ApiRoutes.Products.GetCategories);
+                categories = response ?? new List<string>();
+            }
+            catch (Exception)
+            {
+                categories = new List<string>(); 
             }
         }
     }
