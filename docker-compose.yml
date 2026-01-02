@@ -29,8 +29,8 @@ services:
       - RABBITMQ_DEFAULT_USER=guest
       - RABBITMQ_DEFAULT_PASS=guest
     ports:
-      - "5672:5672"   # Protocol Port (For C# code)
-      - "15672:15672" # UI Port (For your browser)
+      - "5672:5672"
+      - "15672:15672"
 
   # 4. CENTRAL LOGGING
   seq:

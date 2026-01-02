@@ -40,5 +40,40 @@ namespace Ordering.API.Controllers
 
             return Ok(orderDtos);
         }
+
+        [HttpGet("{id:guid}")]
+        public async Task<ActionResult<OrderDetailsDto>> GetOrderById(Guid id)
+        {
+            var order = await _context.Orders
+                .Include(o => o.OrderItems)
+                .FirstOrDefaultAsync(o => o.Id == id);
+
+            if (order == null) return NotFound();
+
+            var result = new OrderDetailsDto
+            {
+                Id = order.Id,
+                UserName = order.UserName,
+                TotalPrice = order.TotalPrice,
+                OrderDate = order.CreatedAt,
+                Status = order.Status,
+                FirstName = order.FirstName,
+                LastName = order.LastName,
+                EmailAddress = order.EmailAddress,
+                AddressLine = order.AddressLine,
+                Country = order.Country,
+                State = order.State,
+                ZipCode = order.ZipCode,
+                Items = order.OrderItems.Select(i => new OrderItemDto
+                {
+                    ProductId = i.ProductId,
+                    ProductName = i.ProductName,
+                    Price = i.Price,
+                    Quantity = i.Quantity
+                }).ToList()
+            };
+
+            return Ok(result);
+        }
     }
 }
